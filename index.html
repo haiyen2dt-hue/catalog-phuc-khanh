@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phúc Khánh – Catalog xuất khẩu lao động và du học</title>
+<title>Ngọc Anh – Du học và lao động quốc tế</title>
 <meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp và đăng ký tư vấn qua Zalo hoặc email. Giao diện xanh navy, có cờ các nước, giống một landing page tuyển sinh.">
-<meta name="description" content="Phúc Khánh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Điều kiện, chi phí và hợp đồng rõ ràng bằng văn bản.">
+<meta name="description" content="Ngọc Anh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Điều kiện, chi phí và hợp đồng rõ ràng bằng văn bản.">
 <meta name="theme-color" content="#0A3A94">
 <!--
-  Catalog Phúc Khánh. Mở index.html bằng trình duyệt; cần giữ thư mục fonts/ và assets/ đi kèm.
+  Catalog Ngọc Anh Du học và Lao động Quốc tế. Mở index.html bằng trình duyệt; cần giữ thư mục fonts/ và images/ đi kèm.
   Sửa số điện thoại, Facebook, địa chỉ nhận form trong khối CONFIG ở cuối file.
   Nút "Tải catalog PDF" mở hộp thoại in: chọn "Lưu dưới dạng PDF".
 -->
@@ -66,8 +66,11 @@ ul{margin:0;padding:0}
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
 header.top.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(10,40,100,.06)}
 .nav{display:flex;align-items:center;gap:24px;height:72px}
-.brand{display:block;width:124px;flex:none}
-.brand svg{width:100%;height:auto}
+.brand{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:var(--navy)}
+.brand .mark{width:62px;height:40px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-size:19px;font-weight:700;letter-spacing:.01em}
+.brand small{font-size:11px;font-weight:600;color:var(--sky);white-space:nowrap}
 .menu{display:flex;gap:2px;margin:0 auto;list-style:none;padding:5px;border-radius:999px;background:var(--pale-2);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(10,40,100,.04)}
 .menu a{display:block;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
 .menu a:hover{color:var(--navy);background:#fff;box-shadow:0 1px 3px rgba(10,40,100,.1)}
@@ -80,11 +83,16 @@ header.top.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(10,40,10
 
 /* ---------- Hero ---------- */
 .hero{position:relative;background:linear-gradient(180deg,#fff 0%,var(--pale-2) 100%);overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0 40px}
+.hero-banner{margin:24px 0 0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-l);background:var(--pale)}
+.hero-banner img{width:100%;height:auto}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px 56px;align-items:start;padding:36px 0 24px}
+.hero-grid .lead{margin-bottom:0}
+.hero-grid .hero-actions{margin-top:22px}
+.hero-grid .trust{margin-top:22px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow)}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(28,140,94,.15);animation:pulse 2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(28,140,94,.05)}}
-.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;color:var(--navy);margin:20px 0 18px;line-height:1.12;text-wrap:balance}
+.hero h1{font-size:clamp(30px,3.9vw,48px);font-weight:700;color:var(--navy);margin:18px 0 0;line-height:1.12;text-wrap:balance}
 h2{text-wrap:balance}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .lead{font-size:18px;color:var(--muted);max-width:560px}
@@ -261,7 +269,7 @@ dialog.lb::backdrop{background:rgba(5,15,40,.88)}
 .finder-side{padding:40px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dd) 100%);color:#fff;position:relative;overflow:hidden}
 .finder-side h2{font-size:clamp(26px,3vw,34px)}
 .finder-side p{color:rgba(255,255,255,.8);margin-top:12px}
-.finder-side .ship-bg{position:absolute;right:-60px;bottom:-30px;width:320px;opacity:.12}
+.finder-side .ship-bg{position:absolute;right:-50px;bottom:-30px;width:320px;height:206px;opacity:.12;color:#fff}
 .steps-mini{list-style:none;padding:0;margin:28px 0 0;align-content:start;display:grid;gap:10px;position:relative}
 .steps-mini li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.65);transition:color .2s}
 .steps-mini li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;transition:all .2s}
@@ -445,8 +453,9 @@ mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 2px}
 
 /* ---------- Footer ---------- */
 footer{background:var(--navy-dd);color:rgba(255,255,255,.82);padding:48px 0 32px;font-size:14.5px}
-.foot{display:grid;grid-template-columns:200px 1fr auto;gap:48px;align-items:start}
-.foot .logo svg{width:100%;height:auto}
+.foot{display:grid;grid-template-columns:250px 1fr auto;gap:48px;align-items:start}
+.foot .brand{color:#fff;align-items:flex-start}
+.foot .brand small{color:#9CCBFF}
 .foot h4{color:#fff;font-size:16px;margin-bottom:10px}
 .foot p + p{margin-top:6px}
 .foot a{color:#fff}
@@ -508,8 +517,8 @@ dialog[open]{animation:pop .25s}
   .de .intro{grid-column:1/-1}
 }
 @media (max-width:860px){
-  .hero-grid{grid-template-columns:1fr;padding-top:40px}
-  .hero-art{max-width:460px;margin:0 auto;width:100%}
+  .hero-grid{grid-template-columns:1fr;padding-top:28px}
+  .hero-banner{border-radius:18px;margin-top:16px}
   .why,.faq,.contact-grid,.finder,.calc{grid-template-columns:1fr}
   .why{gap:28px}.faq{gap:20px}
   .process{grid-template-columns:1fr 1fr}
@@ -521,7 +530,6 @@ dialog[open]{animation:pop .25s}
   .fbcta-main{padding:32px 28px}
   .common > div + div{border-left:0;border-top:1px solid var(--line)}
   .foot{grid-template-columns:1fr;gap:24px}
-  .foot .logo{width:180px}
   .finder-main,.finder-side{padding:28px}
 }
 @media (max-width:640px){
@@ -537,7 +545,9 @@ dialog[open]{animation:pop .25s}
   .lb-btn{top:auto;bottom:16px;transform:none}.lb-close{top:16px;bottom:auto}
   .chip{font-size:12px;padding:8px 12px}
   .chip.c1{left:0;top:auto;bottom:2%}.chip.c2{right:0;top:2%}.chip.c3{display:none}
-  .hero-grid{padding-top:28px;gap:24px}
+  .hero-grid{padding-top:22px;gap:16px}
+  .hero-banner{border-radius:12px;margin-top:12px}
+  .brand .mark{width:52px;height:34px}.brand b{font-size:17px}.brand small{font-size:10px}
   .search{min-width:0;width:100%}
   .done .acts{grid-template-columns:1fr}
   .cmp{overflow-x:auto}.cmp table{min-width:560px}
@@ -560,7 +570,9 @@ dialog[open]{animation:pop .25s}
   .rv{opacity:1!important;transform:none!important}
   *{animation:none!important;transition:none!important;box-shadow:none!important}
   section.sec,.contact{padding:28px 0}
-  .hero-grid{padding:12px 0 0;grid-template-columns:1.2fr .8fr}
+  .hero-grid{padding:14px 0 0;grid-template-columns:1fr 1fr;gap:10px 28px}
+  .hero-banner{margin-top:0;border-radius:10px}
+  .hero h1{font-size:24pt}
   .waves{height:60px}
   .band{padding-bottom:28px}
   .markets{grid-template-columns:repeat(5,1fr)}
@@ -599,6 +611,15 @@ dialog[open]{animation:pop .25s}
 
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-na" viewBox="0 0 112 72">
+    <path d="M30 66C6 64 2 46 16 30C30 14 62 6 92 10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M24 62C50 70 84 62 108 44" fill="none" stroke="#F4B740" stroke-width="4" stroke-linecap="round"/>
+    <g font-family="BVP,Arial,sans-serif" font-weight="700" font-size="48" transform="skewX(-14)">
+      <text x="34" y="58" fill="currentColor">N</text>
+      <text x="64" y="58" fill="#F4B740">A</text>
+    </g>
+    <path d="M90 4l16 6-16 6 3-6z" fill="currentColor"/>
+  </symbol>
   <!-- Cờ các nước (khung 3:2, cắt vừa khung) -->
   <symbol id="f-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></symbol>
   <symbol id="f-jp" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#BC002D"/></symbol>
@@ -650,7 +671,7 @@ dialog[open]{animation:pop .25s}
 <!-- ================= HEADER ================= -->
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="brand" href="#trang-chu" aria-label="Phúc Khánh – về đầu trang"><span data-logo="full"></span></a>
+    <a class="brand" href="#trang-chu" aria-label="Ngọc Anh Du học và Lao động Quốc tế – về đầu trang"><svg class="mark" aria-hidden="true"><use href="#logo-na"/></svg><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></a>
     <ul class="menu" id="menu">
       <li><a href="#don-tuyen">Đơn đang tuyển</a></li>
       <li><a href="#tim-chuong-trinh">Tìm chương trình</a></li>
@@ -669,11 +690,16 @@ dialog[open]{animation:pop .25s}
 <main>
 <!-- ================= HERO ================= -->
 <section class="hero" id="trang-chu">
+  <div class="wrap">
+    <figure class="hero-banner"><img src="images/banner-ngoc-anh.jpg" width="2048" height="768" alt="Ngọc Anh Du học và Lao động Quốc tế: Nhật Bản, Hàn Quốc, Đài Loan, Đức, Canada. Tư vấn tận tâm, hồ sơ minh bạch, đồng hành từ tư vấn đến xuất cảnh."></figure>
+  </div>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow"><span class="dot"></span>Xem đơn mới nhất trên Facebook</span>
       <h1>Đi làm, đi học ở nước ngoài. <em>Biết rõ đường đi</em> trước khi đặt bút ký.</h1>
-      <p class="lead">Phúc Khánh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Bạn được xem điều kiện, chi phí và hợp đồng bằng văn bản trước khi quyết định.</p>
+    </div>
+    <div>
+      <p class="lead">Ngọc Anh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Bạn được xem điều kiện, chi phí và hợp đồng bằng văn bản trước khi quyết định.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#lien-he">Nhận tư vấn miễn phí <svg class="ico"><use href="#i-arrow"/></svg></a>
         <a class="btn btn-outline" href="#tim-chuong-trinh"><svg class="ico"><use href="#i-spark"/></svg> Tôi hợp chương trình nào?</a>
@@ -684,13 +710,6 @@ dialog[open]{animation:pop .25s}
         <li><svg class="ico"><use href="#i-check"/></svg>Tư vấn miễn phí</li>
         <li><svg class="ico"><use href="#i-check"/></svg>Hỗ trợ sau khi bay</li>
       </ul>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="halo"></div>
-      <div class="ship" data-logo="ship"></div>
-      <div class="chip c1"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>5 thị trường</b>Đức · Nhật · Đài · Hàn · Canada</span></div>
-      <div class="chip c2"><span class="ci"><svg class="ico"><use href="#i-doc"/></svg></span><span><b>Hợp đồng rõ ràng</b>Đọc kỹ trước khi ký</span></div>
-      <div class="chip c3"><span class="ci"><svg class="ico"><use href="#i-plane"/></svg></span><span><b>6 bước</b>Từ tư vấn đến ngày bay</span></div>
     </div>
   </div>
   <div class="waves" aria-hidden="true">
@@ -719,7 +738,7 @@ dialog[open]{animation:pop .25s}
       <div class="fbcta-main">
         <div class="kicker" style="color:#9CCBFF">Cập nhật liên tục</div>
         <h2>Đơn đang tuyển được đăng trên Facebook</h2>
-        <p>Đơn tuyển thay đổi liên tục, nên Phúc Khánh đăng đơn mới trên trang Facebook <b>Ngọc Anh Du học và Lao Động</b>.</p>
+        <p>Đơn tuyển thay đổi liên tục, nên đơn mới được đăng trên trang Facebook <b>Ngọc Anh Du học và Lao Động</b>.</p>
         <div class="fbcta-tags"><span>Đức</span><span>Nhật Bản</span><span>Đài Loan</span><span>Hàn Quốc</span><span>Canada</span><span>Du học</span></div>
         <div class="fbcta-acts">
           <a class="btn btn-white" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-fb"/></svg> Xem đơn trên Facebook</a>
@@ -762,7 +781,7 @@ dialog[open]{animation:pop .25s}
 <section class="sec sec-pale" id="vi-sao">
   <div class="wrap why">
     <div class="rv">
-      <div class="kicker">Cách Phúc Khánh làm việc</div>
+      <div class="kicker">Cách Ngọc Anh làm việc</div>
       <h2>Chuyện lớn của cả nhà, nên mọi thứ phải rõ ràng</h2>
     </div>
     <div class="why-grid">
@@ -815,7 +834,7 @@ dialog[open]{animation:pop .25s}
           <li><span>4</span>Ngoại ngữ</li>
           <li><span>5</span>Tay nghề</li>
         </ol>
-        <div class="ship-bg" data-logo="ship-white" aria-hidden="true"></div>
+        <svg class="ship-bg" aria-hidden="true"><use href="#logo-na"/></svg>
       </aside>
       <div class="finder-main">
         <div class="qbar"><i id="qBar"></i></div>
@@ -1007,7 +1026,7 @@ dialog[open]{animation:pop .25s}
       <div class="pcard">
         <h3>Lao động kỹ thuật, visa E-7</h3>
         <p>Phù hợp với người có tay nghề hoặc kinh nghiệm. Điều kiện theo từng nghề và nhà tuyển dụng.</p>
-        <div class="infobox"><svg class="ico"><use href="#i-info"/></svg><span>Chương trình EPS (visa E-9) do Trung tâm Lao động ngoài nước, Bộ Nội vụ, tuyển chọn. <b>Phúc Khánh không thu tiền để đưa người lao động đi theo diện này.</b></span></div>
+        <div class="infobox"><svg class="ico"><use href="#i-info"/></svg><span>Chương trình EPS (visa E-9) do Trung tâm Lao động ngoài nước, Bộ Nội vụ, tuyển chọn. <b>Ngọc Anh không thu tiền để đưa người lao động đi theo diện này.</b></span></div>
         <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Hàn Quốc qua Zalo</a></div>
       </div>
       <div class="pcard">
@@ -1024,7 +1043,7 @@ dialog[open]{animation:pop .25s}
       <div class="pcard">
         <h3>Xuất khẩu lao động</h3>
         <p>Với diện phổ biến nhất, nhà tuyển dụng Canada phải được chấp thuận tuyển lao động nước ngoài (<strong>LMIA</strong>). Sau đó bạn mới nộp hồ sơ xin giấy phép lao động.</p>
-        <p>Phúc Khánh cung cấp đủ ba thông tin bên cạnh trước khi bạn ký hợp đồng.</p>
+        <p>Ngọc Anh cung cấp đủ ba thông tin bên cạnh trước khi bạn ký hợp đồng.</p>
         <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Canada qua Zalo</a></div>
       </div>
       <div class="pcard">
@@ -1056,7 +1075,7 @@ dialog[open]{animation:pop .25s}
       <div class="step rv"><span class="no">2</span><div class="ic"><svg class="ico"><use href="#i-target"/></svg></div><div class="lbl">Bước 2</div><h3>Chọn chương trình</h3><p>Nhận thông tin đơn hàng hoặc trường học cùng bảng chi phí.</p></div>
       <div class="step rv"><span class="no">3</span><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><div class="lbl">Bước 3</div><h3>Phỏng vấn hoặc xét tuyển</h3><p>Luyện phỏng vấn, gặp nhà tuyển dụng hoặc nộp hồ sơ vào trường.</p></div>
       <div class="step rv"><span class="no">4</span><div class="ic"><svg class="ico"><use href="#i-doc"/></svg></div><div class="lbl">Bước 4</div><h3>Ký hợp đồng và học</h3><p>Đọc kỹ quyền lợi, chi phí và điều kiện hoàn tiền, ký hợp đồng, rồi học ngoại ngữ và kỹ năng cần thiết.</p></div>
-      <div class="step rv"><span class="no">5</span><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div class="lbl">Bước 5</div><h3>Làm hồ sơ và visa</h3><p>Phúc Khánh kiểm tra hồ sơ và báo tiến độ cho bạn.</p></div>
+      <div class="step rv"><span class="no">5</span><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div class="lbl">Bước 5</div><h3>Làm hồ sơ và visa</h3><p>Ngọc Anh kiểm tra hồ sơ và báo tiến độ cho bạn.</p></div>
       <div class="step rv"><span class="no">6</span><div class="ic"><svg class="ico"><use href="#i-plane"/></svg></div><div class="lbl">Bước 6</div><h3>Lên đường</h3><p>Học định hướng trước khi bay và nhận đầu mối hỗ trợ ở nước ngoài.</p></div>
     </div>
   </div>
@@ -1075,7 +1094,7 @@ dialog[open]{animation:pop .25s}
       <details class="qa" open><summary>Tổng chi phí là bao nhiêu?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Chi phí khác nhau theo nước, chương trình và đơn hàng. Bạn nhận bảng chi phí chi tiết trước khi ký hợp đồng.</div></details>
       <details class="qa"><summary>Tôi chỉ tốt nghiệp THPT thì chọn chương trình nào?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Bạn có thể tìm hiểu Ikusei của Nhật, lao động Đài Loan, hoặc du học Hàn Quốc và Đài Loan. Diện 18B của Đức yêu cầu bằng đại học.</div></details>
       <details class="qa"><summary>Tôi chưa biết ngoại ngữ thì có đi được không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Bạn có thể bắt đầu học từ đầu. Mỗi chương trình có mức ngoại ngữ riêng cần đạt trước khi đi.</div></details>
-      <details class="qa"><summary>Phúc Khánh có cam kết đậu visa không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Không. Quyết định cấp visa thuộc về cơ quan của nước tiếp nhận. Phúc Khánh giúp bạn chuẩn bị hồ sơ đầy đủ và trung thực.</div></details>
+      <details class="qa"><summary>Ngọc Anh có cam kết đậu visa không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Không. Quyết định cấp visa thuộc về cơ quan của nước tiếp nhận. Ngọc Anh giúp bạn chuẩn bị hồ sơ đầy đủ và trung thực.</div></details>
       <details class="qa"><summary>Nếu trượt visa hoặc không trúng tuyển, tôi có được hoàn tiền không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Các khoản được hoàn và thời hạn hoàn được ghi trong hợp đồng. <span class="ph">[CHÍNH SÁCH HOÀN TIỀN]</span></div></details>
       <details class="qa"><summary>Làm sao kiểm tra công ty có giấy phép?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Tra tên công ty trong danh sách doanh nghiệp được cấp phép của Cục Quản lý lao động ngoài nước tại <a href="https://dolab.moha.gov.vn" target="_blank" rel="noopener">dolab.moha.gov.vn</a>.</div></details>
       <p class="empty" id="faqEmpty" hidden style="margin-top:16px">Không có câu hỏi nào khớp. Hãy <a href="#lien-he">hỏi trực tiếp tư vấn viên</a>.</p>
@@ -1088,7 +1107,7 @@ dialog[open]{animation:pop .25s}
   <div class="wrap contact-grid">
     <div class="rv">
       <div class="kicker" style="color:#9CCBFF">Liên hệ</div>
-      <h2>Kể Phúc Khánh nghe kế hoạch của bạn</h2>
+      <h2>Kể Ngọc Anh nghe kế hoạch của bạn</h2>
       <p class="lead">Để lại thông tin, tư vấn viên sẽ liên hệ lại. Bạn cũng có thể gọi hoặc nhắn tin ngay.</p>
       <div class="cways">
         <a class="cway" href="tel:0984340682"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Điện thoại công ty</small><b>0984 340 682</b></span></a>
@@ -1113,14 +1132,14 @@ dialog[open]{animation:pop .25s}
             <select id="fGoal" name="goal"><option>Đi làm</option><option>Du học</option><option>Chưa chắc</option></select></div>
           <div class="field full"><label for="fNote">Ghi chú (không bắt buộc)</label><textarea id="fNote" name="note" rows="2" placeholder="VD: quan tâm đơn thợ điện ở Đức, muốn hỏi chi phí"></textarea></div>
         </div>
-        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" name="consent"><span>Tôi đồng ý để Phúc Khánh dùng thông tin này để tư vấn cho tôi.</span></label>
+        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" name="consent"><span>Tôi đồng ý để Ngọc Anh dùng thông tin này để tư vấn cho tôi.</span></label>
         <button class="btn btn-primary btn-block" type="submit" id="fSubmit">Đăng ký tư vấn miễn phí</button>
         <p class="saved" id="fSaved"></p>
       </form>
       <div class="done" id="formDone">
         <div class="big-ic"><svg class="ico"><use href="#i-check"/></svg></div>
         <h3 id="doneTitle">Thông tin của bạn đã sẵn sàng</h3>
-        <p class="fsub" id="doneSub">Bấm một nút bên dưới để gửi cho Phúc Khánh.</p>
+        <p class="fsub" id="doneSub">Bấm một nút bên dưới để gửi cho Ngọc Anh.</p>
         <pre id="doneText"></pre>
         <div class="acts" id="doneActs">
           <a class="btn btn-primary" id="sendZalo" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Gửi qua Zalo</a>
@@ -1137,9 +1156,9 @@ dialog[open]{animation:pop .25s}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="logo" data-logo="full-white" aria-label="Phúc Khánh"></div>
+      <div class="brand"><svg class="mark" aria-hidden="true"><use href="#logo-na"/></svg><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></div>
       <div>
-        <h4>Công ty Cổ phần Giáo dục và Hợp tác Thương mại Quốc tế Phúc Khánh</h4>
+        <h4>Ngọc Anh Du học và Lao động Quốc tế</h4>
         <p>Số 02, LK29, Khu Cổng Đồng, phường Dương Nội, Hà Nội</p>
         <p>Điện thoại <a href="tel:0984340682">0984 340 682</a>, email <a href="mailto:phuckhanhhr.2016@gmail.com">phuckhanhhr.2016@gmail.com</a></p>
         <p>Facebook <a data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Ngọc Anh Du học và Lao Động</a></p>
@@ -1156,7 +1175,7 @@ dialog[open]{animation:pop .25s}
         <li><button class="btn btn-glass btn-sm" type="button" id="printBtn" style="margin-top:8px"><svg class="ico"><use href="#i-print"/></svg> Tải catalog PDF</button></li>
       </ul>
     </div>
-    <div class="copy"><span>© 2026 Phúc Khánh · Kết nối nhân lực</span><span>Đơn tuyển mới nhất được đăng trên Facebook Ngọc Anh Du học và Lao Động.</span></div>
+    <div class="copy"><span>© 2026 Ngọc Anh Du học và Lao động Quốc tế</span><span>Đơn tuyển mới nhất được đăng trên Facebook Ngọc Anh Du học và Lao Động.</span></div>
   </div>
 </footer>
 
@@ -1178,7 +1197,6 @@ dialog[open]{animation:pop .25s}
   <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button>
 </dialog>
 
-<script src="assets/logo.js"></script>
 <script>
 /* ============ CONFIG: sửa tại đây ============ */
 const CONFIG = {
@@ -1218,19 +1236,6 @@ async function copyText(text){
 const zaloUrl = () => 'https://zalo.me/' + CONFIG.zalo;
 const fbUrl = () => CONFIG.facebookUrl || ('https://www.facebook.com/search/top?q=' + encodeURIComponent(CONFIG.facebookName));
 
-/* ============ Logo ============ */
-function logoSvg(kind){
-  const L = window.LOGO; if(!L) return '';
-  const white = kind.includes('white');
-  const dark = white ? '#FFFFFF' : '#0A3A94', light = white ? '#8EC5FF' : '#1D82DC';
-  if(kind.startsWith('ship')){
-    const [x,y,w,h] = L.shipBox;
-    return `<svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Phúc Khánh"><path fill="${dark}" d="${L.shipDark}"/><path fill="${light}" d="${L.shipLight}"/></svg>`;
-  }
-  const [x,y,w,h] = L.box;
-  return `<svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Phúc Khánh – Kết nối nhân lực"><path fill="${dark}" d="${L.shipDark}"/><path fill="${light}" d="${L.shipLight}"/><path fill="${dark}" d="${L.text}"/></svg>`;
-}
-$$('[data-logo]').forEach(el => el.innerHTML = logoSvg(el.dataset.logo));
 $$('[data-fb]').forEach(a => a.href = fbUrl());
 
 /* ============ Header, progress, scroll spy ============ */
@@ -1537,7 +1542,7 @@ function validate(){
 }
 function summary(){
   const v = id => $('#'+id).value.trim();
-  return [`Đăng ký tư vấn – Phúc Khánh`, `Họ và tên: ${v('fName')}`, `SĐT/Zalo: ${v('fPhone')}`, `Năm sinh: ${v('fYear') || '—'}`,
+  return [`Đăng ký tư vấn – Ngọc Anh`, `Họ và tên: ${v('fName')}`, `SĐT/Zalo: ${v('fPhone')}`, `Năm sinh: ${v('fYear') || '—'}`,
     `Trình độ: ${v('fEdu')}`, `Nước quan tâm: ${v('fCountry')}`, `Mục đích: ${v('fGoal')}`, v('fNote') ? `Ghi chú: ${v('fNote')}` : ''].filter(Boolean).join('\n');
 }
 form.addEventListener('submit', async e => {
