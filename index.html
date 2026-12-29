@@ -447,6 +447,7 @@ mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 2px}
 .saved{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
 .done{display:none;text-align:center;padding:12px 0}
 .done.on{display:block;animation:fade .35s}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .done .big-ic{width:64px;height:64px;border-radius:50%;background:#E6F6EE;color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
 .done .big-ic .ico{width:32px;height:32px}
 .done pre{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:13.5px;background:var(--pale-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0;color:var(--ink)}
@@ -1174,6 +1175,7 @@ dialog[open]{animation:pop .25s}
           <div class="field full"><label for="fNote">Ghi chú (không bắt buộc)</label><textarea id="fNote" name="note" rows="2" placeholder="VD: quan tâm đơn thợ điện ở Đức, muốn hỏi chi phí"></textarea></div>
         </div>
         <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" name="consent"><span>Tôi đồng ý để Ngọc Anh dùng thông tin này để tư vấn cho tôi.</span></label>
+        <div class="hp" aria-hidden="true"><label for="fWebsite">Website</label><input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn-primary btn-block" type="submit" id="fSubmit">Đăng ký tư vấn miễn phí</button>
         <p class="saved" id="fSaved"></p>
       </form>
@@ -1246,7 +1248,7 @@ const CONFIG = {
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596244001085',
   facebookName: 'Ngọc Anh Du học và Lao Động',
   // Địa chỉ nhận form (Google Apps Script, Formspree…). Để trống: khách gửi qua Zalo.
-  formEndpoint: '',
+  formEndpoint: 'https://script.google.com/macros/s/AKfycbyqcXN00J2ihou5_WWYiKkqpa624SmvElbAFNzpE3gAyG_R0U415LHicu9JC8QOsNCU/exec',
   // Tỷ giá minh họa cho công cụ quy đổi (đồng). Cập nhật khi cần.
   rates: { EUR: 30000, JPY: 170, TWD: 800, KRW: 18, CAD: 19000 }
 };
@@ -1593,8 +1595,12 @@ form.addEventListener('submit', async e => {
     const btn = $('#fSubmit'); btn.disabled = true; btn.textContent = 'Đang gửi…';
     try{
       const data = {}; fields.forEach(id => data[$('#'+id).name] = $('#'+id).value);
-      const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+      data.website = $('#fWebsite').value;
+      // text/plain giữ yêu cầu ở dạng "đơn giản", Google Apps Script nhận được mà không cần CORS preflight.
+      const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
       if(!r.ok) throw new Error(r.status);
+      const res = await r.json().catch(() => ({}));
+      if(!res.ok) throw new Error(res.error || 'not ok');
       $('#doneTitle').textContent = 'Đã gửi thông tin';
       $('#doneSub').textContent = 'Tư vấn viên sẽ liên hệ lại với bạn sớm. Bạn cũng có thể nhắn Zalo ngay.';
       try{ localStorage.removeItem('pk_form'); }catch(_){}
