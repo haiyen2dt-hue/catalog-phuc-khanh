@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phúc Khánh – Catalog xuất khẩu lao động và du học</title>
+<meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp và đăng ký tư vấn qua Zalo hoặc email. Giao diện xanh navy, có cờ các nước, giống một landing page tuyển sinh.">
+<meta name="description" content="Phúc Khánh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Điều kiện, chi phí và hợp đồng rõ ràng bằng văn bản.">
+<meta name="theme-color" content="#0A3A94">
+<!--
+  Catalog Phúc Khánh. Mở index.html bằng trình duyệt; cần giữ thư mục fonts/ và assets/ đi kèm.
+  Sửa số điện thoại, Facebook, địa chỉ nhận form trong khối CONFIG ở cuối file.
+  Nút "Tải catalog PDF" mở hộp thoại in: chọn "Lưu dưới dạng PDF".
+-->
+<style>
+@font-face{font-family:BVP;font-weight:400;font-display:swap;src:url(fonts/BeVietnamPro-Regular.ttf)}
+@font-face{font-family:BVP;font-weight:500;font-display:swap;src:url(fonts/BeVietnamPro-Medium.ttf)}
+@font-face{font-family:BVP;font-weight:600;font-display:swap;src:url(fonts/BeVietnamPro-SemiBold.ttf)}
+@font-face{font-family:BVP;font-weight:700;font-display:swap;src:url(fonts/BeVietnamPro-Bold.ttf)}
+
+:root{
+  --navy:#0A3A94; --navy-d:#072B70; --navy-dd:#051F52;
+  --sky:#1D82DC; --sky-l:#5AA8EE; --pale:#EAF3FD; --pale-2:#F5F9FF;
+  --ink:#0E1B36; --muted:#4B5A75; --line:#D3E0F2;
+  --gold:#F4B740; --gold-d:#9A6A00; --red:#D63F33; --green:#1C8C5E;
+  --r:16px; --r-s:10px;
+  --shadow:0 1px 2px rgba(10,40,100,.06),0 8px 24px rgba(10,40,100,.08);
+  --shadow-l:0 2px 6px rgba(10,40,100,.08),0 24px 48px rgba(10,40,100,.16);
+  --wrap:1180px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:BVP,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:16px}
+img,svg{display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+ul{margin:0;padding:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico.fill{fill:currentColor;stroke:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;border:1.5px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(10,58,148,.25)}
+.btn-primary:hover{background:var(--navy-d);box-shadow:0 10px 22px rgba(10,58,148,.3)}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--pale)}
+.btn-ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn-ghost:hover{background:var(--pale);border-color:var(--sky-l)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-white:hover{background:var(--pale)}
+.btn-glass{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-glass:hover{background:rgba(255,255,255,.18)}
+.btn-sm{padding:9px 14px;font-size:14px;border-radius:9px}
+.btn-block{width:100%}
+
+/* ---------- Header ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--navy));z-index:60}
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+header.top.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(10,40,100,.06)}
+.nav{display:flex;align-items:center;gap:24px;height:72px}
+.brand{display:block;width:124px;flex:none}
+.brand svg{width:100%;height:auto}
+.menu{display:flex;gap:2px;margin:0 auto;list-style:none;padding:5px;border-radius:999px;background:var(--pale-2);border:1px solid var(--line);box-shadow:inset 0 1px 2px rgba(10,40,100,.04)}
+.menu a{display:block;padding:8px 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);white-space:nowrap;transition:color .2s,background .2s,box-shadow .2s}
+.menu a:hover{color:var(--navy);background:#fff;box-shadow:0 1px 3px rgba(10,40,100,.1)}
+.menu a.active{color:#fff;background:var(--navy);font-weight:600;box-shadow:0 4px 12px rgba(10,58,148,.28)}
+.nav-cta{display:flex;align-items:center;gap:14px}
+.nav-cta .btn{border-radius:999px;padding:10px 20px}
+@media (max-width:1240px){.menu a{padding:8px 13px}.nav{gap:16px}}
+.nav-phone{display:flex;white-space:nowrap;align-items:center;gap:6px;font-weight:700;color:var(--navy);text-decoration:none;font-size:15px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;align-items:center;justify-content:center;cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,#fff 0%,var(--pale-2) 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0 40px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(28,140,94,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(28,140,94,.05)}}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;color:var(--navy);margin:20px 0 18px;line-height:1.12;text-wrap:balance}
+h2{text-wrap:balance}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:18px;color:var(--muted);max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;list-style:none}
+.trust li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink)}
+.trust .ico{width:18px;height:18px;color:var(--green)}
+.hero-art{position:relative;aspect-ratio:1/0.82}
+.hero-art .ship{position:absolute;left:8%;right:8%;top:6%;animation:bob 6s ease-in-out infinite}
+.hero-art .ship svg{width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(10,58,148,.18))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.hero-art .halo{position:absolute;inset:4% 2% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(29,130,220,.18),rgba(29,130,220,0))}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;box-shadow:var(--shadow-l);font-size:13px;line-height:1.3;animation:float 7s ease-in-out infinite}
+.chip b{display:block;font-size:15px;color:var(--navy)}
+.chip .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--pale);color:var(--navy)}
+.chip.c1{left:-4%;top:74%}
+.chip.c2{right:-2%;top:8%;animation-delay:-2.5s}
+.chip.c3{right:2%;bottom:-2%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.waves{position:relative;height:120px;margin-top:-10px}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.waves .w1{animation:drift 22s linear infinite}
+.waves .w2{animation:drift 32s linear infinite reverse;opacity:.95}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+/* ---------- Market band ---------- */
+.band{background:var(--navy);color:#fff;padding:8px 0 64px;position:relative}
+.markets{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.market{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border-radius:var(--r);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
+.market:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);transform:translateY(-3px)}
+.market .code{width:40px;height:28px;border-radius:6px;display:grid;place-items:center;background:#fff;color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.04em}
+.flag{display:block;flex:none;width:42px;height:28px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 3px 8px rgba(0,0,0,.22)}
+.tab .flag{width:26px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14);opacity:.55;transition:opacity .2s}
+.tab:hover .flag,.tab[aria-selected=true] .flag{opacity:1}
+.market h3{font-size:21px;margin-top:6px}
+.market p{font-size:14px;color:rgba(255,255,255,.78);flex:1}
+.market .more{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#9CCBFF}
+.market .more .ico{width:16px;height:16px;transition:transform .2s}
+.market:hover .more .ico{transform:translateX(3px)}
+
+/* ---------- Sections ---------- */
+section.sec{padding:96px 0}
+.sec-pale{background:var(--pale)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+h2.title{font-size:clamp(28px,3.6vw,40px);color:var(--navy);font-weight:700}
+.sub{color:var(--muted);margin-top:12px;max-width:620px}
+.sub a{color:var(--navy);font-weight:700}
+
+/* ---------- Jobs ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;gap:8px;align-items:center}
+.fchip:hover{border-color:var(--sky-l);color:var(--navy)}
+.fchip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fchip .n{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--pale);color:var(--navy)}
+.fchip[aria-pressed=true] .n{background:rgba(255,255,255,.2);color:#fff}
+.search{position:relative;display:block;min-width:260px}
+.search input{width:100%;padding:11px 14px 11px 42px;border-radius:999px;border:1.5px solid var(--line);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(29,130,220,.12)}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.job{display:flex;flex-direction:column;border-radius:var(--r);background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.job:hover{transform:translateY(-4px);box-shadow:var(--shadow-l);border-color:transparent}
+.job-art{position:relative;height:132px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px;color:#fff;overflow:hidden}
+.job-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.22),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px)}
+.job-art .big{position:absolute;right:-10px;top:-14px;width:150px;height:150px;opacity:.18;stroke-width:1.4}
+.art-de{background:linear-gradient(135deg,#0A3A94,#1D82DC)}
+.art-jp{background:linear-gradient(135deg,#7A1F3D,#D9506B)}
+.art-kr{background:linear-gradient(135deg,#0E4F6E,#24A1B8)}
+.badge{position:relative;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.25)}
+.badge.hot{background:var(--gold);color:#3A2600;border-color:transparent}
+.job-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.job .loc{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--sky)}
+.job .loc .ico{width:15px;height:15px}
+.job h3{font-size:19px;margin:8px 0 10px;color:var(--ink)}
+.job .pay{font-size:26px;font-weight:700;color:var(--navy);line-height:1.15}
+.job .pay small{font-size:14px;font-weight:500;color:var(--muted)}
+.job .paynote{font-size:13px;color:var(--muted);margin-top:4px}
+.job .desc{font-size:14px;color:var(--muted);margin-top:12px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--pale);color:var(--navy);white-space:nowrap}
+.tag .ico{width:14px;height:14px}
+.job-more{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:28px;border-radius:var(--r);border:1.5px dashed var(--sky-l);background:var(--pale-2)}
+.job-more .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--navy);color:#fff}
+.job-more h3{font-size:20px;color:var(--navy)}
+.job-more p{font-size:14px;color:var(--muted)}
+.job-more .row{display:flex;gap:8px;flex-wrap:wrap}
+.tag.warn{background:#FFF3D6;color:var(--gold-d)}
+.tag.red{background:#FDE7E5;color:var(--red)}
+.job-actions{display:flex;gap:8px;margin-top:18px}
+.job-actions .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1.5px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.common{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:28px;border-radius:var(--r);background:var(--pale-2);border:1px solid var(--line);overflow:hidden}
+.common > div{padding:20px 22px}
+.common > div + div{border-left:1px solid var(--line)}
+.common h4{font-size:14px;color:var(--navy);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.common h4 .ico{width:18px;height:18px}
+.common p{font-size:14px;color:var(--muted)}
+.common-title{grid-column:1/-1;padding:14px 22px!important;background:var(--navy);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;border-left:0!important}
+
+/* Facebook CTA (thay cho danh sách đơn) */
+.fbcta{display:grid;grid-template-columns:1.25fr 1fr;border-radius:24px;overflow:hidden;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dd) 100%);color:#fff;box-shadow:var(--shadow-l);position:relative}
+.fbcta::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,168,238,.35),transparent);pointer-events:none}
+.fbcta-main{padding:44px;position:relative;z-index:1}
+.fbcta h2{font-size:clamp(26px,3.2vw,36px)}
+.fbcta-main > p{color:rgba(255,255,255,.82);margin-top:14px;max-width:560px}
+.fbcta-main b{color:#fff}
+.fbcta-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.fbcta-tags span{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600}
+.fbcta-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.fbcta-steps{list-style:none;margin:0;padding:44px 40px;display:grid;gap:14px;align-content:center;background:rgba(255,255,255,.06);border-left:1px solid rgba(255,255,255,.12);position:relative;z-index:1}
+.fbcta-steps li{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.fbcta-steps .n{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;color:var(--navy);font-weight:700}
+.fbcta-steps b{display:block;font-size:16px}
+.fbcta-steps p{font-size:14px;color:rgba(255,255,255,.75);margin-top:2px}
+
+/* converter */
+.calc{margin-top:28px;display:grid;grid-template-columns:1fr 1.3fr;gap:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.calc-l{padding:28px;background:linear-gradient(160deg,var(--navy),var(--navy-d));color:#fff}
+.calc-l h3{font-size:22px;margin:10px 0 8px}
+.calc-l p{font-size:14px;color:rgba(255,255,255,.8)}
+.calc-out{margin-top:22px;padding:18px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.calc-out .v{font-size:30px;font-weight:700;line-height:1.15}
+.calc-out .s{font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+.calc-r{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(29,130,220,.12)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.field.full{grid-column:1/-1}
+
+/* ---------- Gallery + lightbox ---------- */
+.ph-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:inherit}
+.ph-btn img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ph-btn:hover img{transform:scale(1.04)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px 260px;gap:16px}
+.g-item{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--pale)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(transparent,rgba(5,20,55,.78));color:#fff;font-size:14px;font-weight:600;pointer-events:none}
+.g-big{grid-column:span 2;grid-row:span 2}
+.g-wide{grid-column:span 2}
+.gallery .g-wide:nth-of-type(5){grid-column:1/span 2}
+.g-more{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;padding:28px;border-radius:var(--r);border:1.5px dashed var(--sky-l);background:var(--pale-2)}
+.g-more .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#1877F2;color:#fff}
+.g-more h3{font-size:19px;color:var(--navy)}
+.g-more p{font-size:14px;color:var(--muted)}
+.jp-head{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.jp-photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;box-shadow:0 20px 40px rgba(0,0,0,.25);border:4px solid rgba(255,255,255,.9)}
+.jp-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(5,20,55,.8));font-size:13px;font-weight:600;pointer-events:none}
+dialog.lb{max-width:min(1100px,calc(100% - 32px));background:transparent;box-shadow:none;overflow:visible}
+dialog.lb::backdrop{background:rgba(5,15,40,.88)}
+.lb figure{margin:0}
+.lb img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border-radius:12px}
+.lb figcaption{color:#fff;text-align:center;margin-top:12px;font-size:15px}
+.lb figcaption small{display:block;color:rgba(255,255,255,.6);font-size:12px;margin-top:2px}
+.lb-btn{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-prev .ico{transform:rotate(180deg)}
+.lb-close{position:fixed;top:16px;right:16px;transform:none}
+
+/* ---------- Why ---------- */
+.why{display:grid;grid-template-columns:1fr 1.6fr;gap:56px;align-items:start}
+.why h2{font-size:clamp(28px,3.6vw,40px);color:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.why-item{padding:24px;border-radius:var(--r);background:#fff;box-shadow:var(--shadow);transition:transform .25s}
+.why-item:hover{transform:translateY(-3px)}
+.why-item .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--pale);color:var(--navy);margin-bottom:14px}
+.why-item h3{font-size:17px;color:var(--navy);margin-bottom:6px}
+.why-item p{font-size:14px;color:var(--muted)}
+
+/* ---------- Finder (quiz) ---------- */
+.finder{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-l);background:#fff}
+.finder-side{padding:40px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dd) 100%);color:#fff;position:relative;overflow:hidden}
+.finder-side h2{font-size:clamp(26px,3vw,34px)}
+.finder-side p{color:rgba(255,255,255,.8);margin-top:12px}
+.finder-side .ship-bg{position:absolute;right:-60px;bottom:-30px;width:320px;opacity:.12}
+.steps-mini{list-style:none;padding:0;margin:28px 0 0;align-content:start;display:grid;gap:10px;position:relative}
+.steps-mini li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.65);transition:color .2s}
+.steps-mini li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;transition:all .2s}
+.steps-mini li.on{color:#fff}
+.steps-mini li.on span{background:#fff;color:var(--navy);border-color:#fff}
+.steps-mini li.done span{background:var(--sky);border-color:var(--sky);color:#fff}
+.finder-main{padding:40px;min-height:480px;display:flex;flex-direction:column}
+.qbar{height:6px;border-radius:99px;background:var(--pale);overflow:hidden;margin-bottom:28px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--navy));border-radius:99px;transition:width .35s}
+.q{display:none;animation:fade .35s}
+.q.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.q h3{font-size:22px;color:var(--ink);margin-bottom:6px}
+.q .qh{color:var(--muted);font-size:14px;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;padding:16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:all .2s}
+.opt:hover{border-color:var(--sky-l);background:var(--pale-2)}
+.opt[aria-pressed=true]{border-color:var(--navy);background:var(--pale);box-shadow:0 0 0 3px rgba(10,58,148,.1)}
+.opt .oi{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:1px;display:grid;place-items:center;transition:all .2s}
+.opt[aria-pressed=true] .oi{border-color:var(--navy);background:var(--navy)}
+.opt[aria-pressed=true] .oi::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.45}
+.range-wrap{padding:8px 0}
+.range-val{font-size:44px;font-weight:700;color:var(--navy);line-height:1}
+.range-val small{font-size:16px;color:var(--muted);font-weight:500}
+input[type=range]{width:100%;margin:22px 0 6px;accent-color:var(--navy);height:6px}
+.range-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:28px}
+.results{display:none;animation:fade .35s}
+.results.on{display:block}
+.results h3{font-size:22px;margin-bottom:4px}
+.res-list{display:grid;gap:12px;margin:18px 0}
+.res{padding:16px 18px;border-radius:12px;border:1.5px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.res .lvl{grid-row:span 2;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.res.fit{border-color:#BFE3D1;background:#F1FAF5}
+.res.fit .lvl{background:var(--green);color:#fff}
+.res.need{border-color:#F6DFA8;background:#FFFBF0}
+.res.need .lvl{background:var(--gold);color:#3A2600}
+.res h4{font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.res h4 .tag{font-size:11px}
+.res ul{list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.res li{display:flex;gap:6px}
+.res li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:currentColor;margin-top:8px;opacity:.6}
+.res li.plus{color:var(--green)}
+.res li.minus{color:var(--gold-d)}
+.res-no{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.res-no summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.res-no ul{margin:8px 0 0 18px}
+.note{font-size:13px;color:var(--muted);padding:12px 14px;border-radius:10px;background:var(--pale-2);border:1px solid var(--line)}
+
+/* ---------- Germany ---------- */
+.de{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px}
+.de h2{font-size:clamp(28px,3.4vw,38px);color:var(--navy)}
+.de .intro p{color:var(--muted);margin:16px 0 24px}
+.list-card{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.list-card h3{font-size:17px;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.list-card h3 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--pale)}
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{display:flex;gap:10px;font-size:14.5px;color:var(--ink)}
+.checks li .ico{width:18px;height:18px;margin-top:3px;color:var(--green)}
+.checks li.alert .ico{color:var(--gold-d)}
+
+/* ---------- Japan ---------- */
+.jp{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.jp::before{content:"";position:absolute;right:-200px;top:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,168,238,.35),transparent)}
+.jp h2{font-size:clamp(28px,3.6vw,40px);max-width:720px}
+.jp .sub{color:rgba(255,255,255,.8)}
+.countdown{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.countdown .num{font-size:30px;font-weight:700;line-height:1;color:var(--gold)}
+.countdown .lbl{font-size:13px;line-height:1.35;color:rgba(255,255,255,.85)}
+.seg{display:inline-flex;padding:4px;border-radius:12px;background:rgba(255,255,255,.1);margin:32px 0 20px}
+.seg button{padding:9px 18px;border-radius:9px;border:0;background:transparent;color:rgba(255,255,255,.8);font-weight:600;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.jp-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative}
+.jp-card{padding:30px;border-radius:var(--r);background:#fff;color:var(--ink)}
+.jp-card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.jp-card h3{font-size:24px;color:var(--navy)}
+.jp-card .for{font-size:14px;color:var(--muted);margin-top:4px}
+.jp-card .dur{font-size:36px;font-weight:700;color:var(--navy);margin:18px 0 14px;line-height:1}
+.jp-card .dur small{display:block;font-size:13px;font-weight:600;color:var(--sky);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.jp-card .next{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--pale);font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.jp-card .next .ico{color:var(--navy);margin-top:2px}
+.arrow-link{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);color:#3A2600;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2}
+.cmp{display:none;border-radius:var(--r);overflow:hidden;background:#fff;color:var(--ink)}
+.cmp table{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp thead th{background:var(--pale);color:var(--navy);font-size:15px}
+.cmp tbody th{width:22%;color:var(--muted);font-weight:600}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.jp.table .jp-cards{display:none}
+.jp.table .cmp{display:block}
+.jp-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.jp-foot p{font-size:13px;color:rgba(255,255,255,.7)}
+
+/* ---------- Tabs (TW / KR / CA) ---------- */
+.tabs{display:flex;gap:8px;border-bottom:1.5px solid var(--line);margin-bottom:32px;overflow-x:auto}
+.tab{padding:14px 22px;border:0;background:none;font-weight:700;font-size:18px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.tab .code{font-size:11px;padding:3px 6px;border-radius:5px;background:var(--pale);color:var(--navy)}
+.tab[aria-selected=true]{color:var(--navy);border-color:var(--navy)}
+.tab[aria-selected=true] .code{background:var(--navy);color:#fff}
+.panel{display:none;animation:fade .35s}
+.panel.on{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.pcard .cta{margin-top:auto;padding-top:20px}
+.pcard h3{font-size:20px;color:var(--navy);margin-bottom:12px}
+.pcard p{color:var(--muted);font-size:15px}
+.pcard p + p{margin-top:10px}
+.pcard strong{color:var(--ink)}
+.stat{display:flex;align-items:baseline;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+.stat b{font-size:32px;color:var(--navy);line-height:1}
+.stat span{color:var(--muted);font-size:14px}
+.sys{display:grid;gap:10px;list-style:none;margin-top:4px}
+.sys li{padding:12px 14px;border-radius:10px;background:var(--pale-2);border:1px solid var(--line);font-size:14.5px}
+.sys li b{color:var(--navy)}
+.infobox{margin-top:16px;padding:14px 16px;border-radius:10px;background:#FFF8E6;border:1px solid #F6DFA8;font-size:14px;color:#5C4300;display:flex;gap:10px}
+.infobox .ico{color:var(--gold-d);margin-top:2px}
+.checklist{list-style:none;display:grid;gap:10px;margin:14px 0}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;transition:all .2s;font-size:15px}
+.checklist label:hover{border-color:var(--sky-l)}
+.checklist input{width:20px;height:20px;accent-color:var(--green);margin:2px 0 0;flex:none}
+.checklist input:checked + span{color:var(--green);font-weight:600}
+.checklist label:has(input:checked){border-color:#BFE3D1;background:#F1FAF5}
+.meter{height:8px;border-radius:99px;background:var(--pale);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.meter-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:14px}
+
+/* ---------- Process ---------- */
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{position:relative;padding:26px;border-radius:var(--r);background:#fff;box-shadow:var(--shadow);overflow:hidden}
+.step .no{position:absolute;right:14px;top:-6px;font-size:84px;font-weight:700;color:var(--pale);line-height:1;z-index:0}
+.step .ic{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;margin-bottom:16px;box-shadow:0 0 0 6px var(--pale)}
+.step h3{position:relative;font-size:18px;color:var(--navy);margin-bottom:6px}
+.step p{position:relative;font-size:14.5px;color:var(--muted)}
+.step .lbl{position:relative;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--sky);text-transform:uppercase;margin-bottom:4px}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;grid-template-columns:1fr 1.8fr;gap:56px}
+.faq h2{font-size:clamp(28px,3.6vw,40px);color:var(--navy)}
+.faq .search{margin-top:22px;max-width:340px}
+.qa{border-bottom:1px solid var(--line)}
+.qa:first-child{border-top:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:600;font-size:17px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{width:32px;height:32px;border-radius:50%;background:var(--pale);color:var(--navy);display:grid;place-items:center;flex:none;transition:transform .25s,background .2s}
+.qa[open] summary .pm{transform:rotate(45deg);background:var(--navy);color:#fff}
+.qa .ans{padding:0 48px 22px 0;color:var(--muted)}
+.qa .ans a{color:var(--navy);font-weight:600}
+mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 2px}
+.ph{display:inline-block;padding:1px 8px;border-radius:6px;border:1.5px dashed var(--gold);background:#FFF8E6;color:var(--gold-d);font-weight:600;font-size:.92em}
+
+/* ---------- Contact ---------- */
+.contact{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:96px 0;position:relative;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;position:relative}
+.contact h2{font-size:clamp(30px,3.8vw,42px)}
+.contact .lead{color:rgba(255,255,255,.82);margin-top:14px;font-size:17px}
+.cways{display:grid;gap:12px;margin-top:32px}
+.cway{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:background .2s,transform .2s}
+.cway:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.cway .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--navy);flex:none}
+.cway small{display:block;font-size:13px;color:rgba(255,255,255,.7)}
+.cway b{font-size:20px}
+.cway b.sm{font-size:16px}
+.form{padding:32px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.form h3{font-size:20px;color:var(--navy)}
+.form .fsub{font-size:14px;color:var(--muted);margin:4px 0 20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field .err{display:none;font-size:12.5px;color:var(--red);margin-top:5px}
+.field.invalid input,.field.invalid select{border-color:var(--red)}
+.field.invalid .err{display:block}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:18px 0;cursor:pointer}
+.consent input{width:20px;height:20px;accent-color:var(--navy);margin:1px 0 0;flex:none}
+.consent.invalid{color:var(--red)}
+.saved{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:18px}
+.done{display:none;text-align:center;padding:12px 0}
+.done.on{display:block;animation:fade .35s}
+.done .big-ic{width:64px;height:64px;border-radius:50%;background:#E6F6EE;color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
+.done .big-ic .ico{width:32px;height:32px}
+.done pre{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:13.5px;background:var(--pale-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0;color:var(--ink)}
+.done .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--navy-dd);color:rgba(255,255,255,.82);padding:48px 0 32px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:200px 1fr auto;gap:48px;align-items:start}
+.foot .logo svg{width:100%;height:auto}
+.foot h4{color:#fff;font-size:16px;margin-bottom:10px}
+.foot p + p{margin-top:6px}
+.foot a{color:#fff}
+.foot .ph{background:rgba(244,183,64,.12);color:var(--gold);border-color:rgba(244,183,64,.6)}
+.foot-links{display:grid;gap:8px;list-style:none}
+.foot-links a{text-decoration:none;color:rgba(255,255,255,.82)}
+.foot-links a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.6)}
+
+/* ---------- Floating ---------- */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab a,.fab button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;color:#fff;box-shadow:0 8px 20px rgba(10,40,100,.25);text-decoration:none;position:relative;transition:transform .2s}
+.fab a:hover,.fab button:hover{transform:scale(1.07)}
+.fab .f-zalo{background:#0068FF;font-weight:700;font-size:13px}
+.fab .f-fb{background:#1877F2}
+.fab .f-call{background:var(--green)}
+.fab .f-call::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.5);opacity:0}}
+.fab .f-top{background:#fff;color:var(--navy);width:44px;height:44px;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab .f-top.show{opacity:1;pointer-events:auto}
+.fab [data-tip]:hover::before{content:attr(data-tip);position:absolute;right:62px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;font-weight:500}
+
+/* ---------- Dialog ---------- */
+dialog{border:0;padding:0;border-radius:20px;max-width:640px;width:calc(100% - 32px);box-shadow:var(--shadow-l);color:var(--ink)}
+dialog::backdrop{background:rgba(5,20,55,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.dlg-head{padding:24px 28px;color:#fff;position:relative}
+.dlg-head h3{font-size:22px;margin-top:8px;padding-right:40px}
+.dlg-close{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;display:grid;place-items:center}
+.dlg-body{padding:24px 28px 28px;max-height:65vh;overflow:auto}
+.dlg-body h4{font-size:14px;color:var(--navy);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body .pay{font-size:30px;font-weight:700;color:var(--navy);line-height:1.15}
+.dlg-body .checks li{font-size:14.5px}
+.dlg-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.dlg-acts .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:100;box-shadow:var(--shadow-l)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Print header (only print) ---------- */
+.print-only{display:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .menu{display:none}
+  .burger{display:flex;margin-left:auto}
+  .nav-cta .btn{display:none}
+  .nav{gap:12px}
+  .menu.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:76px;left:16px;right:16px;background:#fff;padding:10px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow-l)}
+  .menu.open a{padding:12px 18px}
+  .markets{grid-template-columns:repeat(3,1fr)}
+  .jobs{grid-template-columns:1fr 1fr}
+  .de{grid-template-columns:1fr 1fr}
+  .de .intro{grid-column:1/-1}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;padding-top:40px}
+  .hero-art{max-width:460px;margin:0 auto;width:100%}
+  .why,.faq,.contact-grid,.finder,.calc{grid-template-columns:1fr}
+  .why{gap:28px}.faq{gap:20px}
+  .process{grid-template-columns:1fr 1fr}
+  .panel.on{grid-template-columns:1fr}
+  .common,.fbcta,.jp-head{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}
+  .gallery .g-wide:nth-of-type(5){grid-column:span 2}
+  .fbcta-steps{border-left:0;border-top:1px solid rgba(255,255,255,.12);padding:28px}
+  .fbcta-main{padding:32px 28px}
+  .common > div + div{border-left:0;border-top:1px solid var(--line)}
+  .foot{grid-template-columns:1fr;gap:24px}
+  .foot .logo{width:180px}
+  .finder-main,.finder-side{padding:28px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section.sec{padding:68px 0}
+  .nav-phone span{display:none}
+  .markets{grid-template-columns:1fr 1fr}
+  .markets .market:last-child{grid-column:1/-1}
+  .jobs,.jp-cards,.process,.why-grid,.opts,.fgrid,.calc-r,.de{grid-template-columns:1fr}
+  .arrow-link{display:none}
+  .gallery{grid-template-columns:1fr;grid-auto-rows:230px}
+  .g-big,.g-wide,.g-more,.gallery .g-wide:nth-of-type(5){grid-column:auto;grid-row:auto}
+  .lb-btn{top:auto;bottom:16px;transform:none}.lb-close{top:16px;bottom:auto}
+  .chip{font-size:12px;padding:8px 12px}
+  .chip.c1{left:0;top:auto;bottom:2%}.chip.c2{right:0;top:2%}.chip.c3{display:none}
+  .hero-grid{padding-top:28px;gap:24px}
+  .search{min-width:0;width:100%}
+  .done .acts{grid-template-columns:1fr}
+  .cmp{overflow-x:auto}.cmp table{min-width:560px}
+  .fab{right:14px;bottom:14px}
+  .hero .lead{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+}
+
+/* ---------- Print: catalog PDF ---------- */
+@media print{
+  @page{size:A4;margin:12mm 12mm 14mm}
+  html{scroll-padding-top:0}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top,.progress,.fab,.toast,.burger,.toolbar,.search,.hero-actions,.job-actions,.calc,.seg,.qnav,.finder,.form,.jp-foot .btn,.no-print,#sec-finder,dialog{display:none!important}
+  .print-only{display:block}
+  .rv{opacity:1!important;transform:none!important}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  section.sec,.contact{padding:28px 0}
+  .hero-grid{padding:12px 0 0;grid-template-columns:1.2fr .8fr}
+  .waves{height:60px}
+  .band{padding-bottom:28px}
+  .markets{grid-template-columns:repeat(5,1fr)}
+  .jobs{grid-template-columns:1fr 1fr 1fr}
+  .job,.step,.pcard,.list-card,.jp-card,.why-item,.qa,.res,.common{break-inside:avoid}
+  .job-art{height:90px}
+  .panel,.panel.on{display:flex!important;flex-wrap:wrap;gap:14px;margin-bottom:22px;break-inside:avoid}
+  .faq{display:block}.faq > div:first-child{margin-bottom:12px}
+  #hoi-dap{break-before:page}
+  .fbcta{break-inside:avoid}
+  .gallery{grid-template-columns:repeat(4,1fr);grid-template-rows:150px 150px 170px;gap:10px;break-inside:avoid}
+  .g-big{grid-column:span 2;grid-row:span 2}.g-wide{grid-column:span 2}
+  .jp-photo{box-shadow:none}
+  .jp-head{grid-template-columns:1.35fr .65fr;gap:20px}
+  .jp{break-before:page}
+  .contact-grid > div:first-child{break-inside:avoid}
+  .panel > .pcard{flex:1 1 40%}
+  .panel::before{content:attr(data-title);flex-basis:100%;font-size:22pt;font-weight:700;color:var(--navy)}
+  .tabs{display:none}
+  .jp.table .jp-cards{display:grid}.jp.table .cmp{display:none}
+  .qa .ans{display:block!important;padding-right:0}
+  .qa summary .pm{display:none}
+  .contact-grid{grid-template-columns:1fr;gap:20px}
+  .process{grid-template-columns:1fr 1fr 1fr}
+  .wrap{max-width:none;padding:0 7mm}
+  .hero h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sky)}
+  .chip,.arrow-link{display:none!important}
+  .market h3{font-size:15pt}.market p{font-size:9pt}.market .more{display:none}
+  .sec-head,.kicker,h2{break-after:avoid}
+  #tim-chuong-trinh{display:none}
+  a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Cờ các nước (khung 3:2, cắt vừa khung) -->
+  <symbol id="f-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></symbol>
+  <symbol id="f-jp" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#BC002D"/></symbol>
+  <symbol id="f-tw" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#FE0000"/><rect width="1.5" height="1" fill="#000095"/><polygon fill="#fff" points="0.75,0.2 0.793,0.341 0.9,0.24 0.867,0.383 1.01,0.35 0.909,0.457 1.05,0.5 0.909,0.543 1.01,0.65 0.867,0.617 0.9,0.76 0.793,0.659 0.75,0.8 0.707,0.659 0.6,0.76 0.633,0.617 0.49,0.65 0.591,0.543 0.45,0.5 0.591,0.457 0.49,0.35 0.633,0.383 0.6,0.24 0.707,0.341"/><circle cx=".75" cy=".5" r=".17" fill="#000095"/><circle cx=".75" cy=".5" r=".145" fill="#fff"/></symbol>
+  <symbol id="f-kr" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice"><rect width="36" height="24" fill="#fff"/>
+    <g transform="translate(18 12) rotate(33.69)"><path d="M-6 0A6 6 0 0 1 6 0Z" fill="#CD2E3A"/><path d="M-6 0A6 6 0 0 0 6 0Z" fill="#0047A0"/><circle cx="-3" r="3" fill="#CD2E3A"/><circle cx="3" r="3" fill="#0047A0"/></g>
+    <g fill="#000" transform="translate(18 12)">
+      <g transform="rotate(-146.31)"><rect x="9" y="-3" width="1" height="6"/><rect x="10.5" y="-3" width="1" height="6"/><rect x="12" y="-3" width="1" height="6"/></g>
+      <g transform="rotate(-33.69)"><rect x="9" y="-3" width="1" height="2.7"/><rect x="9" y=".3" width="1" height="2.7"/><rect x="10.5" y="-3" width="1" height="6"/><rect x="12" y="-3" width="1" height="2.7"/><rect x="12" y=".3" width="1" height="2.7"/></g>
+      <g transform="rotate(33.69)"><rect x="9" y="-3" width="1" height="2.7"/><rect x="9" y=".3" width="1" height="2.7"/><rect x="10.5" y="-3" width="1" height="2.7"/><rect x="10.5" y=".3" width="1" height="2.7"/><rect x="12" y="-3" width="1" height="2.7"/><rect x="12" y=".3" width="1" height="2.7"/></g>
+      <g transform="rotate(146.31)"><rect x="9" y="-3" width="1" height="6"/><rect x="10.5" y="-3" width="1" height="2.7"/><rect x="10.5" y=".3" width="1" height="2.7"/><rect x="12" y="-3" width="1" height="6"/></g>
+    </g></symbol>
+  <symbol id="f-ca" viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice"><rect width="200" height="100" fill="#fff"/><rect width="50" height="100" fill="#D52B1E"/><rect x="150" width="50" height="100" fill="#D52B1E"/><polygon fill="#D52B1E" transform="translate(60 10) scale(.8)" points="50,5 56,20 64,16 61,38 76,24 79,32 92,29 86,45 93,49 72,65 75,74 53,70 54,92 46,92 47,70 25,74 28,65 7,49 14,45 8,29 21,32 24,24 39,38 36,16 44,20"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 13l2-5a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 8l2 5v4h-2M3 13v4h2M3 13h18M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-1.2 1-1.6 1-3M12 7c0-1.2 1-1.6 1-3M16 7c0-1.2 1-1.6 1-3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5v3M8.5 18h.01M12 18h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 5.5L19.5 10 14 12l-2 5.5L10 12 4.5 10 10 8.5z"/><path d="M19 17l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#trang-chu" aria-label="Phúc Khánh – về đầu trang"><span data-logo="full"></span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#don-tuyen">Đơn đang tuyển</a></li>
+      <li><a href="#tim-chuong-trinh">Tìm chương trình</a></li>
+      <li><a href="#thi-truong">Thị trường</a></li>
+      <li><a href="#quy-trinh">Quy trình</a></li>
+      <li><a href="#hoi-dap">Hỏi đáp</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:0984340682"><svg class="ico"><use href="#i-phone"/></svg><span>0984 340 682</span></a>
+      <a class="btn btn-primary btn-sm" href="#lien-he">Nhận tư vấn</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false" aria-controls="menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="trang-chu">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Xem đơn mới nhất trên Facebook</span>
+      <h1>Đi làm, đi học ở nước ngoài. <em>Biết rõ đường đi</em> trước khi đặt bút ký.</h1>
+      <p class="lead">Phúc Khánh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Bạn được xem điều kiện, chi phí và hợp đồng bằng văn bản trước khi quyết định.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lien-he">Nhận tư vấn miễn phí <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline" href="#tim-chuong-trinh"><svg class="ico"><use href="#i-spark"/></svg> Tôi hợp chương trình nào?</a>
+        <a class="btn btn-ghost" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-fb"/></svg> Nhắn tin qua Facebook</a>
+      </div>
+      <ul class="trust">
+        <li><svg class="ico"><use href="#i-check"/></svg>Chi phí ghi trên giấy</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Tư vấn miễn phí</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Hỗ trợ sau khi bay</li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="ship" data-logo="ship"></div>
+      <div class="chip c1"><span class="ci"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>5 thị trường</b>Đức · Nhật · Đài · Hàn · Canada</span></div>
+      <div class="chip c2"><span class="ci"><svg class="ico"><use href="#i-doc"/></svg></span><span><b>Hợp đồng rõ ràng</b>Đọc kỹ trước khi ký</span></div>
+      <div class="chip c3"><span class="ci"><svg class="ico"><use href="#i-plane"/></svg></span><span><b>6 bước</b>Từ tư vấn đến ngày bay</span></div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg class="w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#1D82DC" d="M0 70 C240 10 480 10 720 50 S1200 110 1440 70 S1920 10 2160 50 S2640 110 2880 70 V120 H0Z"/></svg>
+    <svg class="w1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path fill="#0A3A94" d="M0 90 C240 40 480 40 720 75 S1200 120 1440 90 S1920 40 2160 75 S2640 120 2880 90 V120 H0Z"/></svg>
+  </div>
+</section>
+
+<!-- Market band -->
+<div class="band">
+  <div class="wrap">
+    <div class="markets">
+      <a class="market rv" href="#duc"><svg class="flag" aria-hidden="true"><use href="#f-de"/></svg><h3>Đức</h3><p>Việc làm cho người có bằng đại học, diện 18B</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      <a class="market rv" href="#nhat-ban"><svg class="flag" aria-hidden="true"><use href="#f-jp"/></svg><h3>Nhật Bản</h3><p>Ikusei cho người mới, Tokutei cho người có tay nghề</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      <a class="market rv" href="#thi-truong" data-tab="tw"><svg class="flag" aria-hidden="true"><use href="#f-tw"/></svg><h3>Đài Loan</h3><p>Xuất khẩu lao động và du học</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      <a class="market rv" href="#thi-truong" data-tab="kr"><svg class="flag" aria-hidden="true"><use href="#f-kr"/></svg><h3>Hàn Quốc</h3><p>Lao động kỹ thuật và du học</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+      <a class="market rv" href="#thi-truong" data-tab="ca"><svg class="flag" aria-hidden="true"><use href="#f-ca"/></svg><h3>Canada</h3><p>Xuất khẩu lao động có giấy phép</p><span class="more">Xem chi tiết <svg class="ico"><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= JOBS ================= -->
+<section class="sec" id="don-tuyen">
+  <div class="wrap">
+    <div class="fbcta rv">
+      <div class="fbcta-main">
+        <div class="kicker" style="color:#9CCBFF">Cập nhật liên tục</div>
+        <h2>Đơn đang tuyển được đăng trên Facebook</h2>
+        <p>Đơn tuyển thay đổi liên tục, nên Phúc Khánh đăng đơn mới trên trang Facebook <b>Ngọc Anh Du học và Lao Động</b>.</p>
+        <div class="fbcta-tags"><span>Đức</span><span>Nhật Bản</span><span>Đài Loan</span><span>Hàn Quốc</span><span>Canada</span><span>Du học</span></div>
+        <div class="fbcta-acts">
+          <a class="btn btn-white" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-fb"/></svg> Xem đơn trên Facebook</a>
+          <a class="btn btn-glass" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Zalo hỏi đơn 0369 848 562</a>
+        </div>
+      </div>
+      <ol class="fbcta-steps">
+        <li><span class="n">1</span><div><b>Xem đơn trên Facebook</b><p>Chọn đơn đúng nghề, đúng nước bạn muốn.</p></div></li>
+        <li><span class="n">2</span><div><b>Nhắn Zalo 0369 848 562</b><p>Hỏi chi phí và lịch phỏng vấn của đơn đó.</p></div></li>
+        <li><span class="n">3</span><div><b>Nhận tư vấn miễn phí</b><p>Tư vấn viên xem hồ sơ và nói rõ bạn cần bổ sung gì.</p></div></li>
+      </ol>
+    </div>
+
+    <!-- Salary converter -->
+    <div class="calc rv" id="calc">
+      <div class="calc-l">
+        <svg class="ico" style="width:30px;height:30px"><use href="#i-calc"/></svg>
+        <h3>Ước tính lương ra tiền Việt</h3>
+        <p>Chọn một thị trường để xem mức lương tham khảo, hoặc tự nhập mức lương. Kết quả là lương trước thuế và bảo hiểm, chỉ để hình dung.</p>
+        <div class="calc-out" aria-live="polite">
+          <div class="v" id="calcOut">—</div>
+          <div class="s" id="calcSub">mỗi tháng, theo tỷ giá bạn nhập</div>
+        </div>
+      </div>
+      <div class="calc-r">
+        <div class="field full"><label>Mức lương tham khảo theo thị trường</label>
+          <div class="chips" id="cMarkets" role="group" aria-label="Chọn thị trường"></div>
+          <div class="hint" id="cBasis"></div></div>
+        <div class="field"><label for="cAmount">Mức lương</label><input id="cAmount" type="number" min="0" step="any" value="3500" inputmode="decimal"></div>
+        <div class="field"><label for="cCur">Đơn vị</label>
+          <select id="cCur"><option value="EUR">€ / tháng</option><option value="JPYh">yên / giờ</option><option value="JPY">yên / tháng</option><option value="TWD">Đài tệ / tháng</option><option value="KRW">won / tháng</option><option value="CADh">đô la Canada / giờ</option></select></div>
+        <div class="field" id="cHoursWrap" hidden><label for="cHours">Số giờ làm mỗi tháng</label><input id="cHours" type="number" min="1" value="160"><div class="hint">Hỏi tư vấn viên số giờ thực tế của đơn</div></div>
+        <div class="field"><label for="cRate">Tỷ giá (1 đơn vị = ? đồng)</label><input id="cRate" type="number" min="0" step="any"><div class="hint">Số mặc định chỉ để minh họa. Hãy sửa theo tỷ giá ngân hàng hôm nay.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="sec sec-pale" id="vi-sao">
+  <div class="wrap why">
+    <div class="rv">
+      <div class="kicker">Cách Phúc Khánh làm việc</div>
+      <h2>Chuyện lớn của cả nhà, nên mọi thứ phải rõ ràng</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item rv"><div class="ic"><svg class="ico"><use href="#i-target"/></svg></div><h3>Chọn đúng diện ngay từ đầu</h3><p>Tư vấn viên xem bằng cấp, tay nghề, tuổi và ngân sách rồi mới gợi ý. Chưa đủ điều kiện, bạn sẽ được nói thẳng và biết cần bổ sung gì.</p></div>
+      <div class="why-item rv"><div class="ic"><svg class="ico"><use href="#i-cash"/></svg></div><h3>Chi phí ghi trên giấy</h3><p>Bạn nhận bảng kê từng khoản: nộp khi nào, nộp cho ai, trường hợp nào được hoàn lại.</p></div>
+      <div class="why-item rv"><div class="ic"><svg class="ico"><use href="#i-book"/></svg></div><h3>Học tiếng để làm được việc</h3><p>Lớp tiếng Đức, Nhật, Trung và Hàn đi theo yêu cầu của từng diện, kèm luyện phỏng vấn.</p></div>
+      <div class="why-item rv"><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><h3>Có người hỗ trợ sau khi bay</h3><p>Bạn và gia đình có đầu mối liên hệ tại Việt Nam trong suốt hợp đồng hoặc khóa học.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="sec" id="hinh-anh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Hình ảnh hoạt động</div>
+        <h2 class="title">Từ phỏng vấn đến ngày lên đường</h2>
+        <p class="sub">Bấm vào ảnh để xem lớn.</p>
+      </div>
+    </div>
+    <div class="gallery">
+      <figure class="g-item g-big rv"><button type="button" class="ph-btn" data-lb><img src="images/hoc-vien-truoc-ngay-bay.jpg" alt="Học viên chụp ảnh chung tại lễ xuất cảnh" width="1555" height="1011"></button><figcaption>Học viên tại lễ xuất cảnh</figcaption></figure>
+      <figure class="g-item rv"><button type="button" class="ph-btn" data-lb><img src="images/phong-van-doi-tac-nhat.jpg" alt="Học viên phỏng vấn cùng nhà tuyển dụng Nhật Bản" width="1448" height="1086"></button><figcaption>Phỏng vấn cùng nhà tuyển dụng Nhật Bản</figcaption></figure>
+      <figure class="g-item rv"><button type="button" class="ph-btn" data-lb><img src="images/trao-doi-doi-tac.jpg" alt="Buổi trao đổi giữa học viên và đối tác" width="1448" height="1086"></button><figcaption>Buổi trao đổi giữa học viên và đối tác</figcaption></figure>
+      <figure class="g-item g-wide rv"><button type="button" class="ph-btn" data-lb><img src="images/thi-tay-nghe.jpg" alt="Học viên mặc đồ bảo hộ kiểm tra tay nghề tại xưởng" width="1846" height="852"></button><figcaption>Kiểm tra tay nghề tại xưởng</figcaption></figure>
+      <figure class="g-item g-wide rv"><button type="button" class="ph-btn" data-lb><img src="images/doan-hoc-vien.jpg" alt="Đoàn học viên chụp ảnh chung trong buổi gặp mặt" width="1448" height="1086"></button><figcaption>Đoàn học viên trong buổi gặp mặt</figcaption></figure>
+      <div class="g-more rv no-print">
+        <span class="ic"><svg class="ico fill"><use href="#i-fb"/></svg></span>
+        <h3>Xem thêm hình ảnh và đơn mới</h3>
+        <p>Hình ảnh các đoàn học viên và đơn tuyển mới được đăng trên Facebook.</p>
+        <a class="btn btn-primary btn-sm" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Xem trên Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINDER ================= -->
+<section class="sec" id="tim-chuong-trinh">
+  <div class="wrap" id="sec-finder">
+    <div class="finder rv">
+      <aside class="finder-side">
+        <div class="kicker" style="color:#9CCBFF">Mất khoảng 1 phút</div>
+        <h2>Tôi hợp chương trình nào?</h2>
+        <p>Trả lời 5 câu hỏi để xem các diện đi làm, đi học có thể phù hợp với bạn và những gì cần bổ sung.</p>
+        <ol class="steps-mini" id="qSteps">
+          <li><span>1</span>Mục đích</li>
+          <li><span>2</span>Trình độ học vấn</li>
+          <li><span>3</span>Tuổi</li>
+          <li><span>4</span>Ngoại ngữ</li>
+          <li><span>5</span>Tay nghề</li>
+        </ol>
+        <div class="ship-bg" data-logo="ship-white" aria-hidden="true"></div>
+      </aside>
+      <div class="finder-main">
+        <div class="qbar"><i id="qBar"></i></div>
+        <form id="quiz" onsubmit="return false">
+          <div class="q" data-q="goal">
+            <h3>Bạn muốn đi để làm gì?</h3><p class="qh">Chọn một phương án.</p>
+            <div class="opts">
+              <button type="button" class="opt" data-v="work"><span class="oi"></span><span><b>Đi làm</b><small>Xuất khẩu lao động, có hợp đồng việc làm</small></span></button>
+              <button type="button" class="opt" data-v="study"><span class="oi"></span><span><b>Đi du học</b><small>Học tiếng, cao đẳng, đại học</small></span></button>
+              <button type="button" class="opt" data-v="any"><span class="oi"></span><span><b>Chưa chắc</b><small>Muốn xem cả hai hướng</small></span></button>
+            </div>
+          </div>
+          <div class="q" data-q="edu">
+            <h3>Trình độ học vấn cao nhất của bạn?</h3><p class="qh">Tính bằng đã có hoặc sắp nhận.</p>
+            <div class="opts">
+              <button type="button" class="opt" data-v="thcs"><span class="oi"></span><span><b>THCS</b><small>Chưa tốt nghiệp THPT</small></span></button>
+              <button type="button" class="opt" data-v="thpt"><span class="oi"></span><span><b>THPT</b><small>Kể cả hệ giáo dục thường xuyên</small></span></button>
+              <button type="button" class="opt" data-v="cd"><span class="oi"></span><span><b>Trung cấp, cao đẳng</b><small>Có bằng nghề hoặc cao đẳng</small></span></button>
+              <button type="button" class="opt" data-v="dh"><span class="oi"></span><span><b>Đại học trở lên</b><small>Cử nhân, kỹ sư, thạc sĩ…</small></span></button>
+            </div>
+          </div>
+          <div class="q" data-q="age">
+            <h3>Bạn bao nhiêu tuổi?</h3><p class="qh">Kéo thanh trượt.</p>
+            <div class="range-wrap">
+              <div class="range-val"><span id="ageVal">24</span> <small>tuổi</small></div>
+              <input type="range" id="age" min="16" max="55" value="24" aria-label="Tuổi">
+              <div class="range-scale"><span>16</span><span>25</span><span>35</span><span>45</span><span>55</span></div>
+            </div>
+          </div>
+          <div class="q" data-q="lang">
+            <h3>Ngoại ngữ của bạn đang ở mức nào?</h3><p class="qh">Tiếng Đức, Nhật, Trung, Hàn hoặc tiếng của nước bạn quan tâm.</p>
+            <div class="opts">
+              <button type="button" class="opt" data-v="0"><span class="oi"></span><span><b>Chưa biết</b><small>Sẵn sàng học từ đầu</small></span></button>
+              <button type="button" class="opt" data-v="1"><span class="oi"></span><span><b>Cơ bản</b><small>Đang học, khoảng A1 hoặc N5</small></span></button>
+              <button type="button" class="opt" data-v="2"><span class="oi"></span><span><b>Khá</b><small>Từ A2, N4, JFT-Basic hoặc tương đương</small></span></button>
+            </div>
+          </div>
+          <div class="q" data-q="skill">
+            <h3>Bạn có tay nghề hoặc kinh nghiệm làm việc không?</h3><p class="qh">Ví dụ: điện, cơ khí, ô tô, chế biến thực phẩm.</p>
+            <div class="opts">
+              <button type="button" class="opt" data-v="0"><span class="oi"></span><span><b>Chưa có</b><small>Người mới bắt đầu</small></span></button>
+              <button type="button" class="opt" data-v="1"><span class="oi"></span><span><b>Có kinh nghiệm</b><small>Đã làm nghề, chưa thi chứng chỉ</small></span></button>
+              <button type="button" class="opt" data-v="2"><span class="oi"></span><span><b>Đã đậu kỳ thi tay nghề</b><small>Ví dụ kỳ thi Tokutei của Nhật</small></span></button>
+            </div>
+          </div>
+          <div class="results" id="results" aria-live="polite"></div>
+          <div class="qnav">
+            <button type="button" class="btn btn-ghost" id="qBack">Quay lại</button>
+            <button type="button" class="btn btn-primary" id="qNext" disabled>Tiếp tục <svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GERMANY ================= -->
+<section class="sec sec-pale" id="duc">
+  <div class="wrap de">
+    <div class="intro rv">
+      <div class="kicker">Đức · Diện 18B</div>
+      <h2>Có bằng đại học, làm việc theo diện 18B</h2>
+      <p>18B là giấy phép cư trú để làm việc dành cho người tốt nghiệp đại học. Bạn sang Đức với tư cách lao động có trình độ và đã có việc làm trước khi bay.</p>
+      <a class="btn btn-primary" href="#tim-chuong-trinh" data-preset="de"><svg class="ico"><use href="#i-cap"/></svg> Kiểm tra bằng của tôi</a>
+    </div>
+    <div class="list-card rv">
+      <h3><span class="ic"><svg class="ico"><use href="#i-spark"/></svg></span>Quyền lợi</h3>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Giấy phép cư trú tối đa 4 năm, tùy hợp đồng</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Có thể xin định cư sau 3 năm nếu đủ điều kiện</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Có thể bảo lãnh vợ, chồng và con theo quy định của Đức</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Không bắt buộc làm đúng ngành học, trừ nghề cần giấy phép như y tế</li>
+      </ul>
+    </div>
+    <div class="list-card rv">
+      <h3><span class="ic"><svg class="ico"><use href="#i-doc"/></svg></span>Điều kiện</h3>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg>Bằng đại học được Đức công nhận hoặc tương đương</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Có hợp đồng cho công việc cần trình độ</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Lương và giờ làm tương đương lao động Đức</li>
+        <li class="alert"><svg class="ico"><use href="#i-info"/></svg>Từ 45 tuổi: lương từ 58.410 euro/năm (mức 2027) hoặc chứng minh lương hưu</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Tiếng Đức theo yêu cầu nhà tuyển dụng</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JAPAN ================= -->
+<section class="sec jp" id="nhat-ban">
+  <div class="wrap" style="position:relative">
+    <div class="jp-head">
+      <div class="rv">
+        <div class="kicker" style="color:#9CCBFF">Nhật Bản</div>
+        <h2>Ikusei cho người mới, Tokutei cho người có tay nghề</h2>
+        <p class="sub">Từ 1/4/2027, Nhật Bản áp dụng chương trình Ikusei thay cho thực tập sinh kỹ năng. Đây là lúc phù hợp để bắt đầu học tiếng và chuẩn bị hồ sơ.</p>
+        <div class="countdown" id="ikuseiCd"><span class="num">—</span><span class="lbl"></span></div>
+      </div>
+      <figure class="jp-photo rv">
+        <button type="button" class="ph-btn" data-lb><img src="images/le-xuat-canh-tokutei.jpg" alt="Lễ xuất cảnh đoàn học viên Tokutei Ginou 1" width="1536" height="1024"></button>
+        <figcaption>Lễ xuất cảnh đoàn Tokutei Ginou 1</figcaption>
+      </figure>
+    </div>
+
+    <div class="seg no-print" role="group" aria-label="Cách xem">
+      <button type="button" aria-pressed="true" data-view="cards">Xem từng diện</button>
+      <button type="button" aria-pressed="false" data-view="table">Bảng so sánh</button>
+    </div>
+
+    <div class="jp-cards">
+      <article class="jp-card rv">
+        <div class="top"><div><h3>Ikusei</h3><p class="for">Dành cho người mới, chưa cần tay nghề cao</p></div><span class="tag">Người mới</span></div>
+        <div class="dur"><small>Thời hạn</small>3 năm</div>
+        <ul class="checks">
+          <li><svg class="ico"><use href="#i-check"/></svg>17 nhóm ngành</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Tiếng Nhật mức A1 (khoảng N5), hoặc học khóa tương đương trước khi vào làm</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Được đổi nơi làm sau 1–2 năm tùy ngành, kèm điều kiện tay nghề và tiếng Nhật</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Tổng tiền trả cho công ty phái cử không quá 2 tháng lương</li>
+        </ul>
+        <div class="next"><svg class="ico"><use href="#i-arrow"/></svg><span><b>Bước tiếp theo:</b> thi lên Tokutei số 1</span></div>
+      </article>
+      <span class="arrow-link" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+      <article class="jp-card rv">
+        <div class="top"><div><h3>Tokutei số 1</h3><p class="for">Dành cho người đã đạt kỳ thi tay nghề</p></div><span class="tag">Có tay nghề</span></div>
+        <div class="dur"><small>Thời hạn</small>Tối đa 5 năm</div>
+        <ul class="checks">
+          <li class="alert"><svg class="ico"><use href="#i-info"/></svg>19 nhóm ngành, riêng nhà hàng đang tạm dừng nhận mới từ 13/4/2026</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Tiếng Nhật JFT-Basic hoặc từ N4</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Được đổi nơi làm trong ngành phù hợp</li>
+        </ul>
+        <div class="next"><svg class="ico"><use href="#i-arrow"/></svg><span><b>Bước tiếp theo:</b> thi lên Tokutei số 2, không giới hạn tổng thời gian ở Nhật và có thể đưa gia đình sang</span></div>
+      </article>
+    </div>
+
+    <div class="cmp">
+      <table>
+        <thead><tr><th></th><th>Ikusei</th><th>Tokutei số 1</th></tr></thead>
+        <tbody>
+          <tr><th>Dành cho</th><td>Người mới, chưa cần tay nghề cao</td><td>Người đã đạt kỳ thi tay nghề</td></tr>
+          <tr><th>Thời hạn</th><td>3 năm</td><td>Tối đa 5 năm</td></tr>
+          <tr><th>Ngành nghề</th><td>17 nhóm ngành</td><td>19 nhóm ngành, riêng nhà hàng tạm dừng nhận mới từ 13/4/2026</td></tr>
+          <tr><th>Tiếng Nhật</th><td>A1 (khoảng N5), hoặc học khóa tương đương trước khi vào làm</td><td>JFT-Basic hoặc từ N4</td></tr>
+          <tr><th>Đổi nơi làm</th><td>Sau 1–2 năm tùy ngành, kèm điều kiện tay nghề và tiếng Nhật</td><td>Được đổi trong ngành phù hợp</td></tr>
+          <tr><th>Bước tiếp theo</th><td>Thi lên Tokutei số 1</td><td>Thi lên Tokutei số 2: không giới hạn tổng thời gian ở Nhật, có thể đưa gia đình sang</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="jp-foot">
+      <a class="btn btn-white" href="#tim-chuong-trinh" data-preset="jp">Xem tôi hợp Ikusei hay Tokutei <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TW / KR / CA ================= -->
+<section class="sec" id="thi-truong">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Thị trường khác</div>
+        <h2 class="title">Đài Loan, Hàn Quốc và Canada</h2>
+      </div>
+    </div>
+    <div class="tabs no-print" role="tablist" aria-label="Chọn nước">
+      <button class="tab" role="tab" id="t-tw" aria-controls="p-tw" aria-selected="true"><svg class="flag" aria-hidden="true"><use href="#f-tw"/></svg>Đài Loan</button>
+      <button class="tab" role="tab" id="t-kr" aria-controls="p-kr" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true"><use href="#f-kr"/></svg>Hàn Quốc</button>
+      <button class="tab" role="tab" id="t-ca" aria-controls="p-ca" aria-selected="false" tabindex="-1"><svg class="flag" aria-hidden="true"><use href="#f-ca"/></svg>Canada</button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="p-tw" aria-labelledby="t-tw" data-title="Đài Loan">
+      <div class="pcard">
+        <h3>Xuất khẩu lao động</h3>
+        <div class="stat"><b>30.900</b><span>Đài tệ/tháng · lương tối thiểu từ 1/1/2027</span></div>
+        <p>Lao động làm trong gia đình hưởng mức lương riêng theo hợp đồng.</p>
+        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Đài Loan qua Zalo</a></div>
+      </div>
+      <div class="pcard">
+        <h3>Du học</h3>
+        <ul class="sys">
+          <li><b>Hệ tự túc:</b> tự chọn trường và ngành</li>
+          <li><b>Hệ vừa học vừa làm:</b> học kết hợp thực hành tại doanh nghiệp</li>
+          <li><b>Hệ dự bị 1+4:</b> một năm tiếng Trung, đạt TOCFL A2 rồi vào đại học</li>
+          <li><b>INTENSE:</b> học bổng ngành kỹ thuật và bán dẫn, kèm cam kết làm việc</li>
+        </ul>
+        <p style="margin-top:14px">Làm thêm tối đa 20 giờ/tuần khi có giấy phép. Tốt nghiệp xong được ở lại làm việc tối đa 2 năm không cần giấy phép lao động.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-kr" aria-labelledby="t-kr" data-title="Hàn Quốc">
+      <div class="pcard">
+        <h3>Lao động kỹ thuật, visa E-7</h3>
+        <p>Phù hợp với người có tay nghề hoặc kinh nghiệm. Điều kiện theo từng nghề và nhà tuyển dụng.</p>
+        <div class="infobox"><svg class="ico"><use href="#i-info"/></svg><span>Chương trình EPS (visa E-9) do Trung tâm Lao động ngoài nước, Bộ Nội vụ, tuyển chọn. <b>Phúc Khánh không thu tiền để đưa người lao động đi theo diện này.</b></span></div>
+        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Hàn Quốc qua Zalo</a></div>
+      </div>
+      <div class="pcard">
+        <h3>Du học</h3>
+        <ul class="sys">
+          <li><b>Du học tiếng (D-4-1):</b> đã tốt nghiệp THPT, học tại viện ngôn ngữ của trường đại học</li>
+          <li><b>Du học chuyên ngành (D-2):</b> cao đẳng, đại học và sau đại học</li>
+        </ul>
+        <p style="margin-top:14px">Làm thêm: diện D-4-1 được xin phép sau 6 tháng, chuyên cần từ 90%, giới hạn 10–25 giờ/tuần.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ca" aria-labelledby="t-ca" data-title="Canada">
+      <div class="pcard">
+        <h3>Xuất khẩu lao động</h3>
+        <p>Với diện phổ biến nhất, nhà tuyển dụng Canada phải được chấp thuận tuyển lao động nước ngoài (<strong>LMIA</strong>). Sau đó bạn mới nộp hồ sơ xin giấy phép lao động.</p>
+        <p>Phúc Khánh cung cấp đủ ba thông tin bên cạnh trước khi bạn ký hợp đồng.</p>
+        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Canada qua Zalo</a></div>
+      </div>
+      <div class="pcard">
+        <h3>Ba điều cần kiểm tra trước khi nộp tiền</h3>
+        <p style="font-size:14px">Đánh dấu khi bạn đã xem tận mắt từng giấy tờ.</p>
+        <ul class="checklist" id="caCheck">
+          <li><label><input type="checkbox" data-k="ca1"><span>Tên và địa chỉ nhà tuyển dụng tại Canada</span></label></li>
+          <li><label><input type="checkbox" data-k="ca2"><span>Văn bản LMIA, hoặc căn cứ được miễn LMIA</span></label></li>
+          <li><label><input type="checkbox" data-k="ca3"><span>Mức lương, giờ làm và nơi làm việc trong hợp đồng</span></label></li>
+        </ul>
+        <div class="meter-l"><span id="caLbl">Đã kiểm tra 0/3</span><span id="caMsg"></span></div>
+        <div class="meter"><i id="caMeter"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="sec sec-pale" id="quy-trinh">
+  <div class="wrap" id="sec-process">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Quy trình</div>
+        <h2 class="title">Sáu bước từ tư vấn đến ngày bay</h2>
+      </div>
+    </div>
+    <div class="process">
+      <div class="step rv"><span class="no">1</span><div class="ic"><svg class="ico"><use href="#i-chat"/></svg></div><div class="lbl">Bước 1</div><h3>Tư vấn miễn phí</h3><p>Trao đổi về mong muốn, bằng cấp, sức khỏe và ngân sách.</p></div>
+      <div class="step rv"><span class="no">2</span><div class="ic"><svg class="ico"><use href="#i-target"/></svg></div><div class="lbl">Bước 2</div><h3>Chọn chương trình</h3><p>Nhận thông tin đơn hàng hoặc trường học cùng bảng chi phí.</p></div>
+      <div class="step rv"><span class="no">3</span><div class="ic"><svg class="ico"><use href="#i-users"/></svg></div><div class="lbl">Bước 3</div><h3>Phỏng vấn hoặc xét tuyển</h3><p>Luyện phỏng vấn, gặp nhà tuyển dụng hoặc nộp hồ sơ vào trường.</p></div>
+      <div class="step rv"><span class="no">4</span><div class="ic"><svg class="ico"><use href="#i-doc"/></svg></div><div class="lbl">Bước 4</div><h3>Ký hợp đồng và học</h3><p>Đọc kỹ quyền lợi, chi phí và điều kiện hoàn tiền, ký hợp đồng, rồi học ngoại ngữ và kỹ năng cần thiết.</p></div>
+      <div class="step rv"><span class="no">5</span><div class="ic"><svg class="ico"><use href="#i-shield"/></svg></div><div class="lbl">Bước 5</div><h3>Làm hồ sơ và visa</h3><p>Phúc Khánh kiểm tra hồ sơ và báo tiến độ cho bạn.</p></div>
+      <div class="step rv"><span class="no">6</span><div class="ic"><svg class="ico"><use href="#i-plane"/></svg></div><div class="lbl">Bước 6</div><h3>Lên đường</h3><p>Học định hướng trước khi bay và nhận đầu mối hỗ trợ ở nước ngoài.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="hoi-dap">
+  <div class="wrap faq">
+    <div class="rv">
+      <div class="kicker">Hỏi đáp</div>
+      <h2>Câu hỏi thường gặp</h2>
+      <label class="search"><span class="sr">Tìm câu hỏi</span><svg class="ico"><use href="#i-search"/></svg><input id="faqSearch" type="search" placeholder="Tìm: chi phí, visa, hoàn tiền…"></label>
+      <p class="sub" style="font-size:14px">Không thấy câu trả lời? <a href="#lien-he">Hỏi tư vấn viên</a>.</p>
+    </div>
+    <div id="faqList" class="rv">
+      <details class="qa" open><summary>Tổng chi phí là bao nhiêu?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Chi phí khác nhau theo nước, chương trình và đơn hàng. Bạn nhận bảng chi phí chi tiết trước khi ký hợp đồng.</div></details>
+      <details class="qa"><summary>Tôi chỉ tốt nghiệp THPT thì chọn chương trình nào?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Bạn có thể tìm hiểu Ikusei của Nhật, lao động Đài Loan, hoặc du học Hàn Quốc và Đài Loan. Diện 18B của Đức yêu cầu bằng đại học.</div></details>
+      <details class="qa"><summary>Tôi chưa biết ngoại ngữ thì có đi được không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Bạn có thể bắt đầu học từ đầu. Mỗi chương trình có mức ngoại ngữ riêng cần đạt trước khi đi.</div></details>
+      <details class="qa"><summary>Phúc Khánh có cam kết đậu visa không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Không. Quyết định cấp visa thuộc về cơ quan của nước tiếp nhận. Phúc Khánh giúp bạn chuẩn bị hồ sơ đầy đủ và trung thực.</div></details>
+      <details class="qa"><summary>Nếu trượt visa hoặc không trúng tuyển, tôi có được hoàn tiền không?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Các khoản được hoàn và thời hạn hoàn được ghi trong hợp đồng. <span class="ph">[CHÍNH SÁCH HOÀN TIỀN]</span></div></details>
+      <details class="qa"><summary>Làm sao kiểm tra công ty có giấy phép?<span class="pm"><svg class="ico"><use href="#i-plus"/></svg></span></summary><div class="ans">Tra tên công ty trong danh sách doanh nghiệp được cấp phép của Cục Quản lý lao động ngoài nước tại <a href="https://dolab.moha.gov.vn" target="_blank" rel="noopener">dolab.moha.gov.vn</a>.</div></details>
+      <p class="empty" id="faqEmpty" hidden style="margin-top:16px">Không có câu hỏi nào khớp. Hãy <a href="#lien-he">hỏi trực tiếp tư vấn viên</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="lien-he">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <div class="kicker" style="color:#9CCBFF">Liên hệ</div>
+      <h2>Kể Phúc Khánh nghe kế hoạch của bạn</h2>
+      <p class="lead">Để lại thông tin, tư vấn viên sẽ liên hệ lại. Bạn cũng có thể gọi hoặc nhắn tin ngay.</p>
+      <div class="cways">
+        <a class="cway" href="tel:0984340682"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Điện thoại công ty</small><b>0984 340 682</b></span></a>
+        <a class="cway" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-chat"/></svg></span><span><small>Zalo hỏi đơn tuyển</small><b>0369 848 562</b></span></a>
+        <a class="cway" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-fb"/></svg></span><span><small>Facebook</small><b class="sm">Ngọc Anh Du học và Lao Động</b></span></a>
+      </div>
+    </div>
+
+    <div class="form rv">
+      <form id="leadForm" novalidate>
+        <h3>Đăng ký tư vấn miễn phí</h3>
+        <p class="fsub">Mất chưa tới 1 phút. Thông tin chỉ dùng để tư vấn cho bạn.</p>
+        <div class="fgrid">
+          <div class="field"><label for="fName">Họ và tên</label><input id="fName" name="name" autocomplete="name" required><div class="err">Vui lòng nhập họ và tên</div></div>
+          <div class="field"><label for="fPhone">Số điện thoại/Zalo</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx"><div class="err">Số điện thoại chưa đúng (10 số, bắt đầu bằng 0)</div></div>
+          <div class="field"><label for="fYear">Năm sinh</label><input id="fYear" name="year" type="number" inputmode="numeric" min="1960" max="2012" placeholder="VD: 2000"><div class="err">Năm sinh từ 1960 đến 2012</div></div>
+          <div class="field"><label for="fEdu">Trình độ học vấn</label>
+            <select id="fEdu" name="edu"><option>THCS</option><option selected>THPT</option><option>Trung cấp</option><option>Cao đẳng</option><option>Đại học</option><option>Sau đại học</option></select></div>
+          <div class="field"><label for="fCountry">Nước quan tâm</label>
+            <select id="fCountry" name="country"><option>Chưa biết</option><option>Đức</option><option>Nhật Bản</option><option>Đài Loan</option><option>Hàn Quốc</option><option>Canada</option></select></div>
+          <div class="field"><label for="fGoal">Mục đích</label>
+            <select id="fGoal" name="goal"><option>Đi làm</option><option>Du học</option><option>Chưa chắc</option></select></div>
+          <div class="field full"><label for="fNote">Ghi chú (không bắt buộc)</label><textarea id="fNote" name="note" rows="2" placeholder="VD: quan tâm đơn thợ điện ở Đức, muốn hỏi chi phí"></textarea></div>
+        </div>
+        <label class="consent" id="consentWrap"><input type="checkbox" id="fConsent" name="consent"><span>Tôi đồng ý để Phúc Khánh dùng thông tin này để tư vấn cho tôi.</span></label>
+        <button class="btn btn-primary btn-block" type="submit" id="fSubmit">Đăng ký tư vấn miễn phí</button>
+        <p class="saved" id="fSaved"></p>
+      </form>
+      <div class="done" id="formDone">
+        <div class="big-ic"><svg class="ico"><use href="#i-check"/></svg></div>
+        <h3 id="doneTitle">Thông tin của bạn đã sẵn sàng</h3>
+        <p class="fsub" id="doneSub">Bấm một nút bên dưới để gửi cho Phúc Khánh.</p>
+        <pre id="doneText"></pre>
+        <div class="acts" id="doneActs">
+          <a class="btn btn-primary" id="sendZalo" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Gửi qua Zalo</a>
+          <a class="btn btn-outline" id="sendMail" href="#"><svg class="ico"><use href="#i-mail"/></svg> Gửi qua email</a>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" id="formAgain" style="margin-top:14px">Sửa thông tin</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logo" data-logo="full-white" aria-label="Phúc Khánh"></div>
+      <div>
+        <h4>Công ty Cổ phần Giáo dục và Hợp tác Thương mại Quốc tế Phúc Khánh</h4>
+        <p>Số 02, LK29, Khu Cổng Đồng, phường Dương Nội, Hà Nội</p>
+        <p>Điện thoại <a href="tel:0984340682">0984 340 682</a>, email <a href="mailto:phuckhanhhr.2016@gmail.com">phuckhanhhr.2016@gmail.com</a></p>
+        <p>Facebook <a data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Ngọc Anh Du học và Lao Động</a></p>
+        <p style="margin-top:12px">Giấy phép đưa người lao động đi làm việc ở nước ngoài: <span class="ph">[SỐ GIẤY PHÉP, NGÀY CẤP]</span>. Mã số thuế: <span class="ph">[MÃ SỐ THUẾ]</span></p>
+      </div>
+      <ul class="foot-links no-print">
+        <li><a href="#don-tuyen">Đơn đang tuyển</a></li>
+        <li><a href="#tim-chuong-trinh">Tìm chương trình</a></li>
+        <li><a href="#hinh-anh">Hình ảnh hoạt động</a></li>
+        <li><a href="#duc">Đức</a></li>
+        <li><a href="#nhat-ban">Nhật Bản</a></li>
+        <li><a href="#thi-truong">Đài Loan, Hàn Quốc, Canada</a></li>
+        <li><a href="#hoi-dap">Hỏi đáp</a></li>
+        <li><button class="btn btn-glass btn-sm" type="button" id="printBtn" style="margin-top:8px"><svg class="ico"><use href="#i-print"/></svg> Tải catalog PDF</button></li>
+      </ul>
+    </div>
+    <div class="copy"><span>© 2026 Phúc Khánh · Kết nối nhân lực</span><span>Đơn tuyển mới nhất được đăng trên Facebook Ngọc Anh Du học và Lao Động.</span></div>
+  </div>
+</footer>
+
+<!-- Floating contact -->
+<div class="fab">
+  <button class="f-top" id="toTop" aria-label="Lên đầu trang" data-tip="Lên đầu trang"><svg class="ico"><use href="#i-up"/></svg></button>
+  <a class="f-fb" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener" aria-label="Facebook" data-tip="Nhắn Facebook"><svg class="ico fill"><use href="#i-fb"/></svg></a>
+  <a class="f-zalo" href="https://zalo.me/0369848562" target="_blank" rel="noopener" aria-label="Zalo 0369 848 562" data-tip="Zalo 0369 848 562">Zalo</a>
+  <a class="f-call" href="tel:0984340682" aria-label="Gọi 0984 340 682" data-tip="Gọi 0984 340 682"><svg class="ico"><use href="#i-phone"/></svg></a>
+</div>
+
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog class="lb" id="lb" aria-label="Xem ảnh">
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><small id="lbCount"></small></figcaption></figure>
+  <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Ảnh trước"><svg class="ico"><use href="#i-arrow"/></svg></button>
+  <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Ảnh sau"><svg class="ico"><use href="#i-arrow"/></svg></button>
+  <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Đóng"><svg class="ico"><use href="#i-x"/></svg></button>
+</dialog>
+
+<script src="assets/logo.js"></script>
+<script>
+/* ============ CONFIG: sửa tại đây ============ */
+const CONFIG = {
+  phone: '0984340682',
+  zalo: '0369848562',
+  email: 'phuckhanhhr.2016@gmail.com',
+  // Dán link trang Facebook thật vào đây. Để trống thì nút sẽ mở trang tìm kiếm Facebook.
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61596244001085',
+  facebookName: 'Ngọc Anh Du học và Lao Động',
+  // Địa chỉ nhận form (Google Apps Script, Formspree…). Để trống: khách gửi qua Zalo hoặc email.
+  formEndpoint: '',
+  // Tỷ giá minh họa cho công cụ quy đổi (đồng). Cập nhật khi cần.
+  rates: { EUR: 30000, JPY: 170, TWD: 800, KRW: 18, CAD: 19000 }
+};
+
+/* ============ DATA: lương các ngành (cho công cụ quy đổi) ============ */
+// Catalog không liệt kê đơn: khách xem đơn trên Facebook.
+// Chỉ giữ mức lương các ngành đang tuyển để tính lương trung bình theo nước.
+const JOBS = [
+  { c:'de', type:'work', calc:{cur:'EUR', amount:3500, max:4300} }, // thợ điện, nhân viên bảo trì
+  { c:'de', type:'work', calc:{cur:'EUR', amount:3000} },           // kỹ thuật cơ điện tử ô tô
+  { c:'de', type:'work', calc:{cur:'EUR', amount:2600, max:3000} }, // thợ sửa chữa máy móc
+  { c:'jp', type:'work', calc:{cur:'JPYh', amount:1255} }           // chế biến thực phẩm, Tokutei
+];
+
+/* ============ Helpers ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const ico = (id, cls='') => `<svg class="ico ${cls}"><use href="#${id}"/></svg>`;
+const fmt = n => Math.round(n).toLocaleString('vi-VN');
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2600); }
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy')}catch(_){} ta.remove(); return ok; }
+}
+const zaloUrl = () => 'https://zalo.me/' + CONFIG.zalo;
+const fbUrl = () => CONFIG.facebookUrl || ('https://www.facebook.com/search/top?q=' + encodeURIComponent(CONFIG.facebookName));
+
+/* ============ Logo ============ */
+function logoSvg(kind){
+  const L = window.LOGO; if(!L) return '';
+  const white = kind.includes('white');
+  const dark = white ? '#FFFFFF' : '#0A3A94', light = white ? '#8EC5FF' : '#1D82DC';
+  if(kind.startsWith('ship')){
+    const [x,y,w,h] = L.shipBox;
+    return `<svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Phúc Khánh"><path fill="${dark}" d="${L.shipDark}"/><path fill="${light}" d="${L.shipLight}"/></svg>`;
+  }
+  const [x,y,w,h] = L.box;
+  return `<svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="Phúc Khánh – Kết nối nhân lực"><path fill="${dark}" d="${L.shipDark}"/><path fill="${light}" d="${L.shipLight}"/><path fill="${dark}" d="${L.text}"/></svg>`;
+}
+$$('[data-logo]').forEach(el => el.innerHTML = logoSvg(el.dataset.logo));
+$$('[data-fb]').forEach(a => a.href = fbUrl());
+
+/* ============ Header, progress, scroll spy ============ */
+const header = $('#top'), prog = $('#progress'), toTop = $('#toTop');
+function onScroll(){
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  header.classList.toggle('scrolled', y > 8);
+  prog.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  toTop.classList.toggle('show', y > 900);
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+toTop.onclick = () => scrollTo({top:0, behavior:'smooth'});
+
+const menu = $('#menu'), burger = $('#burger');
+burger.onclick = () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+menu.addEventListener('click', e => { if(e.target.closest('a')){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }});
+
+const spyMap = { 'don-tuyen':'don-tuyen', 'tim-chuong-trinh':'tim-chuong-trinh', 'duc':'thi-truong', 'nhat-ban':'thi-truong', 'thi-truong':'thi-truong', 'quy-trinh':'quy-trinh', 'hoi-dap':'hoi-dap' };
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(!en.isIntersecting) return;
+    const target = spyMap[en.target.id];
+    $$('.menu a').forEach(a => a.classList.toggle('active', !!target && a.getAttribute('href') === '#' + target));
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s => spy.observe(s));
+
+/* ============ Reveal on scroll ============ */
+const rvObs = new IntersectionObserver(entries => entries.forEach(en => {
+  if(en.isIntersecting){ en.target.classList.add('in'); rvObs.unobserve(en.target); }
+}), {rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; rvObs.observe(el); });
+
+/* ============ Countdown Ikusei ============ */
+function ikusei(){
+  const el = $('#ikuseiCd'), start = new Date('2027-04-01T00:00:00+09:00');
+  const days = Math.ceil((start - new Date()) / 864e5);
+  if(days > 0){ el.querySelector('.num').textContent = days; el.querySelector('.lbl').innerHTML = 'ngày nữa<br>Ikusei bắt đầu áp dụng'; }
+  else { el.querySelector('.num').textContent = '✓'; el.querySelector('.lbl').innerHTML = 'Ikusei đã áp dụng<br>từ 1/4/2027'; }
+}
+ikusei();
+
+/* ============ Salary converter ============ */
+const cAmount=$('#cAmount'), cCur=$('#cCur'), cRate=$('#cRate'), cHours=$('#cHours');
+const mil = x => (Math.round(x/1e5)/10).toLocaleString('vi-VN');
+const rateKey = c => c.replace(/h$/, '');
+// Lương trung bình các ngành: tính từ các đơn đi làm đang tuyển của mỗi nước
+// (đơn có khoảng lương thì lấy điểm giữa). Nước chưa có đơn kèm lương thì dùng lương tối thiểu chính thức.
+function avgOf(c){
+  const js = JOBS.filter(j => j.c === c && j.type === 'work');
+  if(!js.length) return null;
+  const mids = js.map(j => j.calc.max ? (j.calc.amount + j.calc.max) / 2 : j.calc.amount);
+  return { value: mids.reduce((a,b) => a+b, 0) / mids.length, n: js.length, cur: js[0].calc.cur };
+}
+const MARKETS = [];
+[['de','Đức'],['jp','Nhật Bản']].forEach(([c,label]) => {
+  const a = avgOf(c); if(!a) return;
+  const step = a.cur === 'EUR' ? 10 : 5;
+  MARKETS.push({ k:c, label, cur:a.cur, amount: Math.round(a.value/step)*step,
+    basis: a.n > 1 ? `Trung bình ${a.n} ngành đang tuyển ở ${label}` : `Theo ${a.n} ngành đang tuyển ở ${label}` });
+});
+MARKETS.push({ k:'tw', label:'Đài Loan', cur:'TWD', amount:30900, basis:'Lương tối thiểu từ 1/1/2027; mức thực tế theo từng đơn' });
+MARKETS.push({ k:'kr', label:'Hàn Quốc', cur:'KRW', amount:2236300, basis:'Lương tối thiểu năm 2027: 10.700 won/giờ × 209 giờ/tháng; mức thực tế theo từng đơn' });
+MARKETS.push({ k:'ca', label:'Canada', cur:'CADh', amount:18.15, basis:'Lương tối thiểu liên bang từ 1/4/2026; mỗi tỉnh có mức riêng, mức thực tế theo từng đơn' });
+let market = null;
+$('#cMarkets').innerHTML = MARKETS.map(m => `<button type="button" class="fchip" data-m="${m.k}" aria-pressed="false">${m.label}</button>`).join('');
+function setRate(){ cRate.value = CONFIG.rates[rateKey(cCur.value)]; }
+function pickMarket(k){
+  market = MARKETS.find(m => m.k === k) || null;
+  $$('#cMarkets .fchip').forEach(b => b.setAttribute('aria-pressed', !!market && b.dataset.m === k));
+  if(market){ cCur.value = market.cur; cAmount.value = market.amount; setRate(); }
+  $('#cBasis').textContent = market ? market.basis : 'Đang dùng mức lương bạn tự nhập';
+  calc();
+}
+function calc(){
+  const amt = +cAmount.value || 0, rate = +cRate.value || 0, hourly = cCur.value.endsWith('h');
+  $('#cHoursWrap').hidden = !hourly;
+  if(!amt || !rate){ $('#calcOut').textContent = '—'; return; }
+  const v = amt * rate * (hourly ? (+cHours.value || 0) : 1);
+  $('#calcOut').textContent = '≈ ' + (v >= 1e6 ? mil(v) + ' triệu đ' : fmt(v) + ' đ');
+  $('#calcSub').textContent = hourly ? `mỗi tháng, nếu làm ${cHours.value || 0} giờ, trước thuế` : 'mỗi tháng, trước thuế và bảo hiểm';
+}
+$('#cMarkets').addEventListener('click', e => { const b = e.target.closest('.fchip'); if(b) pickMarket(b.dataset.m); });
+cCur.onchange = () => { pickMarket(null); setRate(); calc(); };
+cAmount.addEventListener('input', () => pickMarket(null));
+[cRate, cHours].forEach(i => i.addEventListener('input', calc));
+pickMarket('de');
+
+/* ============ Finder (quiz) ============ */
+const Q = $$('.q'), ans = {}, qNext=$('#qNext'), qBack=$('#qBack'), res=$('#results');
+let qi = 0, preset = null;
+function showQ(i){
+  qi = i;
+  Q.forEach((q,k) => q.classList.toggle('on', k===i));
+  res.classList.remove('on');
+  $$('#qSteps li').forEach((li,k) => { li.classList.toggle('on', k===i); li.classList.toggle('done', k<i); });
+  $('#qBar').style.width = (i / Q.length * 100) + '%';
+  qBack.style.visibility = i ? 'visible' : 'hidden';
+  qNext.hidden = false; $(".qnav").hidden = false;
+  qNext.innerHTML = i === Q.length-1 ? `Xem kết quả ${ico('i-spark')}` : `Tiếp tục ${ico('i-arrow')}`;
+  const key = Q[i].dataset.q;
+  qNext.disabled = key !== 'age' && ans[key] === undefined;
+}
+$('#quiz').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if(!o) return;
+  const q = o.closest('.q');
+  $$('.opt', q).forEach(x => x.setAttribute('aria-pressed', x===o));
+  ans[q.dataset.q] = o.dataset.v;
+  qNext.disabled = false;
+  setTimeout(() => { if(qi < Q.length-1 && Q[qi]===q) showQ(qi+1); }, 260);
+});
+const age = $('#age');
+age.oninput = () => { $('#ageVal').textContent = age.value; ans.age = +age.value; };
+ans.age = +age.value;
+qBack.onclick = () => res.classList.contains('on') ? showQ(Q.length-1) : showQ(Math.max(0, qi-1));
+qNext.onclick = () => { if(qi < Q.length-1) showQ(qi+1); else showResults(); };
+
+function evaluate(a){
+  const work = a.goal !== 'study', study = a.goal !== 'work';
+  const edu = {thcs:0, thpt:1, cd:2, dh:3}[a.edu], lang = +a.lang, skill = +a.skill, ag = a.age;
+  const P = [];
+  const add = (o) => P.push(o);
+  if(work){
+    // Đức 18B
+    { const plus=[], minus=[]; let ok = true;
+      if(edu===3) plus.push('Có bằng đại học, đúng yêu cầu của diện 18B'); else { ok=false; minus.push('Diện 18B yêu cầu bằng đại học được Đức công nhận hoặc tương đương'); }
+      if(ag>=45) minus.push('Từ 45 tuổi: lương từ 58.410 euro/năm (mức 2027) hoặc chứng minh lương hưu');
+      else if(ag>=22) plus.push('Trong độ tuổi 22–45 của các đơn Đức đang tuyển');
+      else minus.push('Các đơn Đức đang tuyển nhận từ 22 tuổi');
+      if(lang>=2) plus.push('Đã có nền tảng ngoại ngữ'); else minus.push('Cần học tiếng Đức, các đơn đang tuyển yêu cầu từ A2');
+      if(skill>=1) plus.push('Có tay nghề, hợp các đơn thợ điện, ô tô, sửa chữa máy');
+      add({id:'de', name:'Đức – diện 18B', tag:'Đi làm', ok, plus, minus, link:'#duc', country:'Đức'}); }
+    // Ikusei
+    { const plus=['Dành cho người mới, chưa cần tay nghề cao','3 năm, 17 nhóm ngành'], minus=[];
+      if(lang>=1) plus.push('Đã có tiếng Nhật cơ bản'); else minus.push('Cần đạt tiếng Nhật A1 (khoảng N5) hoặc học khóa tương đương trước khi vào làm');
+      plus.push('Áp dụng từ 1/4/2027, nên bắt đầu học tiếng từ bây giờ');
+      add({id:'ikusei', name:'Nhật Bản – Ikusei', tag:'Đi làm', ok: edu>=0, plus, minus, link:'#nhat-ban', country:'Nhật Bản', soft: skill===2}); }
+    // Tokutei
+    { const plus=[], minus=[]; let ok=true;
+      if(skill===2) plus.push('Đã đậu kỳ thi tay nghề'); else { minus.push('Cần đậu kỳ thi tay nghề Tokutei, hoặc đi Ikusei trước rồi thi lên'); }
+      if(lang>=2) plus.push('Tiếng Nhật đạt mức JFT-Basic hoặc N4'); else minus.push('Cần JFT-Basic hoặc tiếng Nhật từ N4');
+      if(skill<2 && lang<2) ok = false;
+      add({id:'tokutei', name:'Nhật Bản – Tokutei số 1', tag:'Đi làm', ok, plus, minus, link:'#nhat-ban', country:'Nhật Bản'}); }
+    // Đài Loan lao động
+    add({id:'twl', name:'Đài Loan – xuất khẩu lao động', tag:'Đi làm', ok:true,
+      plus:['Lương tối thiểu 30.900 Đài tệ/tháng từ 1/1/2027', ...(edu<=1 ? ['Phù hợp người tốt nghiệp THPT'] : [])], minus:[], link:'#thi-truong', tab:'tw', country:'Đài Loan'});
+    // Hàn E-7
+    { const ok = skill>=1;
+      add({id:'e7', name:'Hàn Quốc – lao động kỹ thuật, visa E-7', tag:'Đi làm', ok,
+        plus: ok ? ['Có tay nghề hoặc kinh nghiệm'] : [], minus: ok ? ['Điều kiện theo từng nghề và nhà tuyển dụng'] : ['Cần tay nghề hoặc kinh nghiệm làm việc'], link:'#thi-truong', tab:'kr', country:'Hàn Quốc'}); }
+    // Canada
+    add({id:'ca', name:'Canada – xuất khẩu lao động', tag:'Đi làm', ok:true, soft:true,
+      plus:['Đi theo nhà tuyển dụng đã được chấp thuận LMIA'], minus:['Điều kiện tùy đơn; xem đủ 3 giấy tờ trước khi nộp tiền'], link:'#thi-truong', tab:'ca', country:'Canada'});
+  }
+  if(study){
+    // Hàn du học
+    { const plus=[], minus=[]; let ok = edu>=1;
+      if(edu>=1) plus.push('Đủ điều kiện du học tiếng D-4-1 (đã tốt nghiệp THPT)'); else minus.push('Du học tiếng D-4-1 yêu cầu đã tốt nghiệp THPT');
+      if(edu>=2) plus.push('Có thể xét du học chuyên ngành D-2');
+      add({id:'krs', name:'Hàn Quốc – du học', tag:'Du học', ok, plus, minus, link:'#thi-truong', tab:'kr', country:'Hàn Quốc'}); }
+    // Đài Loan du học
+    { const plus=[], minus=[]; let ok = edu>=1;
+      if(ok) plus.push('Có hệ tự túc, vừa học vừa làm, dự bị 1+4');
+      else minus.push('Cần tốt nghiệp THPT để vào các hệ du học');
+      if(lang===0 && ok) plus.push('Hệ 1+4 có một năm học tiếng Trung, đạt TOCFL A2 rồi vào đại học');
+      plus.push('Làm thêm tối đa 20 giờ/tuần khi có giấy phép');
+      add({id:'tws', name:'Đài Loan – du học', tag:'Du học', ok, plus, minus, link:'#thi-truong', tab:'tw', country:'Đài Loan'}); }
+  }
+  P.forEach(p => p.level = !p.ok ? 'no' : (p.minus.length && !p.soft ? 'need' : (p.minus.length ? 'need' : 'fit')));
+  // fit trước, rồi cần bổ sung (ít thiếu trước), cuối cùng chưa phù hợp
+  const order = {fit:0, need:1, no:2};
+  return P.sort((a,b) => order[a.level]-order[b.level] || a.minus.length-b.minus.length);
+}
+let lastResult = [];
+function showResults(){
+  if(!ans.goal || !ans.edu || ans.lang===undefined || ans.skill===undefined) return;
+  lastResult = evaluate(ans);
+  Q.forEach(q => q.classList.remove('on'));
+  $$('#qSteps li').forEach(li => { li.classList.remove('on'); li.classList.add('done'); });
+  $('#qBar').style.width = '100%';
+  const good = lastResult.filter(p => p.level !== 'no'), bad = lastResult.filter(p => p.level === 'no');
+  const item = p => `<div class="res ${p.level}">
+      <span class="lvl">${p.level==='fit' ? ico('i-check') : ico('i-info')}</span>
+      <h4>${p.name} <span class="tag ${p.level==='fit' ? '' : 'warn'}">${p.level==='fit' ? 'Phù hợp' : 'Cần bổ sung'}</span></h4>
+      <ul>${p.plus.map(x=>`<li class="plus">${x}</li>`).join('')}${p.minus.map(x=>`<li class="minus">${x}</li>`).join('')}</ul>
+    </div>`;
+  res.innerHTML = `<h3>${good.length ? `Có ${good.length} hướng bạn có thể cân nhắc` : 'Chưa có hướng nào phù hợp ngay'}</h3>
+    <p class="qh" style="color:var(--muted);font-size:14px">Xanh: đáp ứng các điều kiện chính. Vàng: đi được nếu bổ sung thêm.</p>
+    <div class="res-list">${good.map(item).join('') || '<p class="note">Tư vấn viên có thể gợi ý lộ trình học tiếng hoặc học nghề để đủ điều kiện.</p>'}</div>
+    ${bad.length ? `<details class="res-no"><summary>Chưa phù hợp lúc này (${bad.length})</summary><ul>${bad.map(p=>`<li><b>${p.name}:</b> ${p.minus[0]}</li>`).join('')}</ul></details>` : ''}
+    <p class="note" style="margin-top:16px">Kết quả chỉ để tham khảo, dựa trên thông tin trong catalog này. Tư vấn viên sẽ xem bằng cấp, sức khỏe và ngân sách thực tế của bạn rồi mới kết luận.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+      <button type="button" class="btn btn-primary" id="resSend">Nhận tư vấn với kết quả này ${ico('i-arrow')}</button>
+      <button type="button" class="btn btn-ghost" id="resReset">Làm lại</button>
+    </div>`;
+  res.classList.add('on');
+  $(".qnav").hidden = true;
+  $('#resSend').onclick = () => {
+    const eduMap = {thcs:'THCS', thpt:'THPT', cd:'Cao đẳng', dh:'Đại học'};
+    $('#fEdu').value = eduMap[ans.edu];
+    $('#fGoal').value = ans.goal==='work' ? 'Đi làm' : ans.goal==='study' ? 'Du học' : 'Chưa chắc';
+    $('#fYear').value = new Date().getFullYear() - ans.age;
+    const top = good[0]; $('#fCountry').value = top ? top.country : 'Chưa biết';
+    $('#fNote').value = 'Kết quả gợi ý: ' + (good.map(p => p.name).join('; ') || 'chưa có');
+    saveDraft(); location.hash = '#lien-he'; setTimeout(() => $('#fName').focus({preventScroll:true}), 600);
+  };
+  $('#resReset').onclick = () => { Object.keys(ans).forEach(k => k!=='age' && delete ans[k]); $$('.opt').forEach(o => o.setAttribute('aria-pressed', false)); showQ(0); };
+}
+showQ(0);
+// Nút "Kiểm tra bằng của tôi" / "Xem tôi hợp Ikusei hay Tokutei": chọn sẵn câu 1 là Đi làm
+$$('[data-preset]').forEach(b => b.addEventListener('click', () => {
+  const o = $('.q[data-q=goal] .opt[data-v=work]');
+  if(ans.goal === undefined){ o.click(); }
+}));
+
+/* ============ Lightbox ảnh ============ */
+const lb = $('#lb'), lbItems = $$('[data-lb]');
+let lbIdx = 0;
+function lbShow(i){
+  lbIdx = (i + lbItems.length) % lbItems.length;
+  const img = lbItems[lbIdx].querySelector('img');
+  const cap = lbItems[lbIdx].closest('figure').querySelector('figcaption');
+  $('#lbImg').src = img.src; $('#lbImg').alt = img.alt;
+  $('#lbCap').textContent = cap ? cap.textContent : img.alt;
+  $('#lbCount').textContent = `${lbIdx + 1} / ${lbItems.length}`;
+}
+lbItems.forEach((b,i) => b.addEventListener('click', () => { lbShow(i); lb.showModal(); }));
+$('#lbPrev').onclick = () => lbShow(lbIdx - 1);
+$('#lbNext').onclick = () => lbShow(lbIdx + 1);
+$('#lbClose').onclick = () => lb.close();
+lb.addEventListener('click', e => { if(e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') lbShow(lbIdx - 1); if(e.key === 'ArrowRight') lbShow(lbIdx + 1); });
+
+/* ============ Japan view toggle ============ */
+$$('.seg button').forEach(b => b.onclick = () => {
+  $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  $('#nhat-ban').classList.toggle('table', b.dataset.view === 'table');
+});
+
+/* ============ Tabs ============ */
+const tabs = $$('.tab');
+function selectTab(code, focus){
+  tabs.forEach(t => {
+    const on = t.id === 't-' + code;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    $('#' + t.getAttribute('aria-controls')).classList.toggle('on', on);
+    if(on && focus) t.focus();
+  });
+}
+tabs.forEach((t,i) => {
+  t.onclick = () => selectTab(t.id.slice(2));
+  t.onkeydown = e => {
+    if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const n = tabs[(i + (e.key==='ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    selectTab(n.id.slice(2), true);
+  };
+});
+$$('[data-tab]').forEach(a => a.addEventListener('click', () => selectTab(a.dataset.tab)));
+
+/* ============ Canada checklist ============ */
+const caBoxes = $$('#caCheck input');
+function caUpdate(){
+  const n = caBoxes.filter(b => b.checked).length;
+  $('#caLbl').textContent = `Đã kiểm tra ${n}/3`;
+  $('#caMeter').style.width = n/3*100 + '%';
+  $('#caMsg').textContent = n === 3 ? 'Đủ ba thông tin, có thể xem tiếp hợp đồng' : 'Chưa đủ, chưa nên nộp tiền';
+  $('#caMsg').style.color = n === 3 ? 'var(--green)' : 'var(--gold-d)';
+  try{ localStorage.setItem('pk_ca', JSON.stringify(caBoxes.map(b => b.checked))); }catch(e){}
+}
+try{ const s = JSON.parse(localStorage.getItem('pk_ca') || '[]'); caBoxes.forEach((b,i) => b.checked = !!s[i]); }catch(e){}
+caBoxes.forEach(b => b.onchange = caUpdate); caUpdate();
+
+/* ============ FAQ search ============ */
+const qas = $$('.qa');
+$('#faqSearch').addEventListener('input', e => {
+  const q = norm(e.target.value.trim()); let shown = 0;
+  qas.forEach(d => {
+    const hit = !q || norm(d.textContent).includes(q);
+    d.hidden = !hit; if(hit) shown++;
+    if(q && hit) d.open = true;
+  });
+  $('#faqEmpty').hidden = shown > 0;
+});
+
+/* ============ Lead form ============ */
+const form = $('#leadForm'), fields = ['fName','fPhone','fYear','fEdu','fCountry','fGoal','fNote'];
+function saveDraft(){
+  const d = {}; fields.forEach(id => d[id] = $('#'+id).value);
+  try{ localStorage.setItem('pk_form', JSON.stringify(d)); $('#fSaved').textContent = 'Đã lưu nháp trên máy này'; }catch(e){}
+}
+try{ const d = JSON.parse(localStorage.getItem('pk_form') || 'null'); if(d) fields.forEach(id => { if(d[id]) $('#'+id).value = d[id]; }); }catch(e){}
+fields.forEach(id => $('#'+id).addEventListener('input', () => { $('#'+id).closest('.field').classList.remove('invalid'); saveDraft(); }));
+$('#fConsent').onchange = () => $('#consentWrap').classList.remove('invalid');
+
+function validate(){
+  let ok = true;
+  const set = (id, bad) => { $('#'+id).closest('.field').classList.toggle('invalid', bad); if(bad && ok){ $('#'+id).focus(); } if(bad) ok = false; };
+  set('fName', $('#fName').value.trim().length < 2);
+  const phone = $('#fPhone').value.replace(/[\s.\-]/g,'').replace(/^\+84/,'0');
+  set('fPhone', !/^0\d{9}$/.test(phone));
+  const y = $('#fYear').value; set('fYear', !!y && (+y < 1960 || +y > 2012));
+  if(!$('#fConsent').checked){ $('#consentWrap').classList.add('invalid'); if(ok) $('#fConsent').focus(); ok = false; }
+  return ok;
+}
+function summary(){
+  const v = id => $('#'+id).value.trim();
+  return [`Đăng ký tư vấn – Phúc Khánh`, `Họ và tên: ${v('fName')}`, `SĐT/Zalo: ${v('fPhone')}`, `Năm sinh: ${v('fYear') || '—'}`,
+    `Trình độ: ${v('fEdu')}`, `Nước quan tâm: ${v('fCountry')}`, `Mục đích: ${v('fGoal')}`, v('fNote') ? `Ghi chú: ${v('fNote')}` : ''].filter(Boolean).join('\n');
+}
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!validate()) return;
+  const text = summary();
+  $('#doneText').textContent = text;
+  $('#sendMail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Đăng ký tư vấn – ' + $('#fName').value.trim())}&body=${encodeURIComponent(text)}`;
+  if(CONFIG.formEndpoint){
+    const btn = $('#fSubmit'); btn.disabled = true; btn.textContent = 'Đang gửi…';
+    try{
+      const data = {}; fields.forEach(id => data[$('#'+id).name] = $('#'+id).value);
+      const r = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+      if(!r.ok) throw new Error(r.status);
+      $('#doneTitle').textContent = 'Đã gửi thông tin';
+      $('#doneSub').textContent = 'Tư vấn viên sẽ liên hệ lại với bạn sớm. Bạn cũng có thể nhắn Zalo ngay.';
+      try{ localStorage.removeItem('pk_form'); }catch(_){}
+    }catch(err){
+      $('#doneTitle').textContent = 'Chưa gửi được qua mạng';
+      $('#doneSub').textContent = 'Bạn hãy gửi bằng Zalo hoặc email bên dưới.';
+    }
+    btn.disabled = false; btn.textContent = 'Đăng ký tư vấn miễn phí';
+  }
+  form.hidden = true; $('#formDone').classList.add('on');
+});
+$('#sendZalo').href = zaloUrl();
+$('#sendZalo').onclick = () => {
+  copyText($('#doneText').textContent).then(ok => toast(ok ? 'Đã chép thông tin. Dán vào Zalo để gửi.' : 'Đang mở Zalo…'));
+};
+$('#formAgain').onclick = () => { form.hidden = false; $('#formDone').classList.remove('on'); };
+
+/* ============ Print / PDF ============ */
+let openState = [];
+addEventListener('beforeprint', () => { openState = qas.map(d => d.open); qas.forEach(d => { d.open = true; d.hidden = false; }); $$('.rv').forEach(el => el.classList.add('in')); });
+addEventListener('afterprint', () => qas.forEach((d,i) => d.open = openState[i]));
+let framed = true; try{ framed = window.self !== window.top; }catch(_){}
+if(framed) $('#printBtn').closest('li').hidden = true;
+else $('#printBtn').onclick = () => print();
+</script>
+</body>
+</html>
