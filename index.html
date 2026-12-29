@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ngọc Anh – Du học và lao động quốc tế</title>
-<meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp, mở các kênh TikTok theo từng thị trường và Facebook, và đăng ký tư vấn qua Zalo hoặc email. Giao diện xanh navy và cam, có banner, cờ các nước, giống một landing page tuyển sinh.">
+<meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp, mở các kênh TikTok theo từng thị trường và Facebook, và đăng ký tư vấn qua Zalo. Giao diện xanh navy và cam, có banner, cờ các nước, giống một landing page tuyển sinh.">
 <meta name="description" content="Ngọc Anh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Điều kiện, chi phí và hợp đồng rõ ràng bằng văn bản.">
 <meta name="theme-color" content="#0A3A94">
 <!--
@@ -450,7 +450,7 @@ mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 2px}
 .done .big-ic{width:64px;height:64px;border-radius:50%;background:#E6F6EE;color:var(--green);display:grid;place-items:center;margin:0 auto 14px}
 .done .big-ic .ico{width:32px;height:32px}
 .done pre{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:13.5px;background:var(--pale-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0;color:var(--ink)}
-.done .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done .acts{display:grid;grid-template-columns:1fr;gap:10px}
 
 /* ---------- Channels ---------- */
 .chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1181,11 +1181,10 @@ dialog[open]{animation:pop .25s}
       <div class="done" id="formDone">
         <div class="big-ic"><svg class="ico"><use href="#i-check"/></svg></div>
         <h3 id="doneTitle">Thông tin của bạn đã sẵn sàng</h3>
-        <p class="fsub" id="doneSub">Bấm một nút bên dưới để gửi cho Ngọc Anh.</p>
+        <p class="fsub" id="doneSub">Bấm nút bên dưới để gửi cho Ngọc Anh qua Zalo. Khi bấm, thông tin được chép sẵn để bạn dán vào khung chat.</p>
         <pre id="doneText"></pre>
         <div class="acts" id="doneActs">
           <a class="btn btn-primary" id="sendZalo" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Gửi qua Zalo</a>
-          <a class="btn btn-outline" id="sendMail" href="#"><svg class="ico"><use href="#i-mail"/></svg> Gửi qua email</a>
         </div>
         <button class="btn btn-ghost btn-sm" type="button" id="formAgain" style="margin-top:14px">Sửa thông tin</button>
       </div>
@@ -1201,7 +1200,7 @@ dialog[open]{animation:pop .25s}
       <div class="brand"><img class="mark" src="images/logo-ngoc-anh.png" alt="" width="480" height="293"><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></div>
       <div>
         <h4>Ngọc Anh Du học và Lao động Quốc tế</h4>
-        <p>Điện thoại <a href="tel:0984340682">0984 340 682</a>, email <a href="mailto:phuckhanhhr.2016@gmail.com">phuckhanhhr.2016@gmail.com</a></p>
+        <p>Điện thoại <a href="tel:0984340682">0984 340 682</a> · Zalo <a href="https://zalo.me/0369848562" target="_blank" rel="noopener">0369 848 562</a></p>
         <p>Fanpage <a data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Ngọc Anh Du học và Lao Động</a> · <a href="https://www.facebook.com/profile.php?id=61593128060500" target="_blank" rel="noopener">Trang cá nhân</a></p>
         <p>TikTok: Nhật <a href="https://www.tiktok.com/@ngoctktjp" target="_blank" rel="noopener">@ngoctktjp</a> · Hàn <a href="https://www.tiktok.com/@hongchuyenbenhan" target="_blank" rel="noopener">@hongchuyenbenhan</a> · Đài <a href="https://www.tiktok.com/@ngocanhdidai" target="_blank" rel="noopener">@ngocanhdidai</a> · Đức <a href="https://www.tiktok.com/@ngoc.anh.duhoc.laodong" target="_blank" rel="noopener">@ngoc.anh.duhoc.laodong</a></p>
       </div>
@@ -1244,11 +1243,10 @@ dialog[open]{animation:pop .25s}
 const CONFIG = {
   phone: '0984340682',
   zalo: '0369848562',
-  email: 'phuckhanhhr.2016@gmail.com',
   // Dán link trang Facebook thật vào đây. Để trống thì nút sẽ mở trang tìm kiếm Facebook.
   facebookUrl: 'https://www.facebook.com/profile.php?id=61596244001085',
   facebookName: 'Ngọc Anh Du học và Lao Động',
-  // Địa chỉ nhận form (Google Apps Script, Formspree…). Để trống: khách gửi qua Zalo hoặc email.
+  // Địa chỉ nhận form (Google Apps Script, Formspree…). Để trống: khách gửi qua Zalo.
   formEndpoint: '',
   // Tỷ giá minh họa cho công cụ quy đổi (đồng). Cập nhật khi cần.
   rates: { EUR: 30000, JPY: 170, TWD: 800, KRW: 18, CAD: 19000 }
@@ -1592,7 +1590,6 @@ form.addEventListener('submit', async e => {
   if(!validate()) return;
   const text = summary();
   $('#doneText').textContent = text;
-  $('#sendMail').href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('Đăng ký tư vấn – ' + $('#fName').value.trim())}&body=${encodeURIComponent(text)}`;
   if(CONFIG.formEndpoint){
     const btn = $('#fSubmit'); btn.disabled = true; btn.textContent = 'Đang gửi…';
     try{
@@ -1604,7 +1601,7 @@ form.addEventListener('submit', async e => {
       try{ localStorage.removeItem('pk_form'); }catch(_){}
     }catch(err){
       $('#doneTitle').textContent = 'Chưa gửi được qua mạng';
-      $('#doneSub').textContent = 'Bạn hãy gửi bằng Zalo hoặc email bên dưới.';
+      $('#doneSub').textContent = 'Bạn hãy gửi bằng Zalo bên dưới.';
     }
     btn.disabled = false; btn.textContent = 'Đăng ký tư vấn miễn phí';
   }
