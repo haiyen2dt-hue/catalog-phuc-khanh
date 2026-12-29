@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ngọc Anh – Du học và lao động quốc tế</title>
-<meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp và đăng ký tư vấn qua Zalo hoặc email. Giao diện xanh navy, có cờ các nước, giống một landing page tuyển sinh.">
+<meta name="claude:search" content="Catalog dạng trang web của một công ty tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Người xem đổi lương tham khảo sang tiền Việt, làm trắc nghiệm năm câu để chọn chương trình, xem ảnh hoạt động, đọc hỏi đáp, mở các kênh TikTok theo từng thị trường và Facebook, và đăng ký tư vấn qua Zalo hoặc email. Giao diện xanh navy và cam, có banner, cờ các nước, giống một landing page tuyển sinh.">
 <meta name="description" content="Ngọc Anh tư vấn xuất khẩu lao động và du học tại Đức, Nhật Bản, Đài Loan, Hàn Quốc và Canada. Điều kiện, chi phí và hợp đồng rõ ràng bằng văn bản.">
 <meta name="theme-color" content="#0A3A94">
 <!--
@@ -67,7 +67,7 @@ header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);bac
 header.top.scrolled{border-color:var(--line);box-shadow:0 4px 20px rgba(10,40,100,.06)}
 .nav{display:flex;align-items:center;gap:24px;height:72px}
 .brand{display:flex;align-items:center;gap:8px;flex:none;text-decoration:none;color:var(--navy)}
-.brand .mark{width:62px;height:40px}
+.brand .mark{width:auto;height:44px}
 .brand .bt{display:flex;flex-direction:column;line-height:1.1}
 .brand b{font-size:19px;font-weight:700;letter-spacing:.01em}
 .brand small{font-size:11px;font-weight:600;color:var(--sky);white-space:nowrap}
@@ -269,7 +269,7 @@ dialog.lb::backdrop{background:rgba(5,15,40,.88)}
 .finder-side{padding:40px;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-dd) 100%);color:#fff;position:relative;overflow:hidden}
 .finder-side h2{font-size:clamp(26px,3vw,34px)}
 .finder-side p{color:rgba(255,255,255,.8);margin-top:12px}
-.finder-side .ship-bg{position:absolute;right:-50px;bottom:-30px;width:320px;height:206px;opacity:.12;color:#fff}
+.finder-side .ship-bg{position:absolute;right:-50px;bottom:-30px;width:320px;height:auto;opacity:.12;filter:brightness(0) invert(1)}
 .steps-mini{list-style:none;padding:0;margin:28px 0 0;align-content:start;display:grid;gap:10px;position:relative}
 .steps-mini li{display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.65);transition:color .2s}
 .steps-mini li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.35);font-size:13px;font-weight:700;transition:all .2s}
@@ -325,6 +325,7 @@ input[type=range]{width:100%;margin:22px 0 6px;accent-color:var(--navy);height:6
 .de{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px}
 .de h2{font-size:clamp(28px,3.4vw,38px);color:var(--navy)}
 .de .intro p{color:var(--muted);margin:16px 0 24px}
+.de-acts{display:flex;flex-wrap:wrap;gap:12px}
 .list-card{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
 .list-card h3{font-size:17px;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .list-card h3 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--pale)}
@@ -374,7 +375,7 @@ input[type=range]{width:100%;margin:22px 0 6px;accent-color:var(--navy);height:6
 .panel{display:none;animation:fade .35s}
 .panel.on{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .pcard{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
-.pcard .cta{margin-top:auto;padding-top:20px}
+.pcard .cta{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px}
 .pcard h3{font-size:20px;color:var(--navy);margin-bottom:12px}
 .pcard p{color:var(--muted);font-size:15px}
 .pcard p + p{margin-top:10px}
@@ -451,10 +452,27 @@ mark{background:#FFF0B8;color:inherit;border-radius:3px;padding:0 2px}
 .done pre{white-space:pre-wrap;text-align:left;font-family:inherit;font-size:13.5px;background:var(--pale-2);border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0;color:var(--ink)}
 .done .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
+/* ---------- Channels ---------- */
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ch{display:flex;align-items:center;gap:16px;min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:#fff;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,box-shadow .2s,border-color .2s}
+.ch:hover{transform:translateY(-2px);box-shadow:var(--shadow-l);border-color:var(--sky-l)}
+.ch .ci{position:relative;flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#111;color:#fff}
+.ch .ci .ico{width:24px;height:24px}
+.ch .ci .flag{position:absolute;right:-7px;bottom:-6px;width:26px;height:18px;border-radius:4px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
+.ch.fb .ci{background:#1877F2}
+.ch .tx{min-width:0}
+.ch small{display:block;font-size:13px;color:var(--muted)}
+.ch b{display:block;font-size:16px;color:var(--navy);overflow-wrap:anywhere}
+.ch .go{margin-left:auto;color:var(--sky);transition:transform .2s}
+.ch:hover .go{transform:translateX(3px)}
+.btn-tt{background:#111;color:#fff}
+.btn-tt:hover{background:#000}
+
 /* ---------- Footer ---------- */
 footer{background:var(--navy-dd);color:rgba(255,255,255,.82);padding:48px 0 32px;font-size:14.5px}
-.foot{display:grid;grid-template-columns:250px 1fr auto;gap:48px;align-items:start}
-.foot .brand{color:#fff;align-items:flex-start}
+.foot{display:grid;grid-template-columns:290px 1fr auto;gap:48px;align-items:start}
+.foot .brand{color:#fff;align-items:center}
+.foot .brand .mark{height:52px;padding:5px 7px;border-radius:12px;background:#fff}
 .foot .brand small{color:#9CCBFF}
 .foot h4{color:#fff;font-size:16px;margin-bottom:10px}
 .foot p + p{margin-top:6px}
@@ -512,6 +530,7 @@ dialog[open]{animation:pop .25s}
   .menu.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:76px;left:16px;right:16px;background:#fff;padding:10px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow-l)}
   .menu.open a{padding:12px 18px}
   .markets{grid-template-columns:repeat(3,1fr)}
+  .chan{grid-template-columns:repeat(2,minmax(0,1fr))}
   .jobs{grid-template-columns:1fr 1fr}
   .de{grid-template-columns:1fr 1fr}
   .de .intro{grid-column:1/-1}
@@ -538,7 +557,8 @@ dialog[open]{animation:pop .25s}
   .nav-phone span{display:none}
   .markets{grid-template-columns:1fr 1fr}
   .markets .market:last-child{grid-column:1/-1}
-  .jobs,.jp-cards,.process,.why-grid,.opts,.fgrid,.calc-r,.de{grid-template-columns:1fr}
+  .jobs,.jp-cards,.process,.why-grid,.opts,.fgrid,.calc-r,.de,.chan{grid-template-columns:1fr}
+  .ch{padding:16px}.ch .go{display:none}.ch b{font-size:15px}
   .arrow-link{display:none}
   .gallery{grid-template-columns:1fr;grid-auto-rows:230px}
   .g-big,.g-wide,.g-more,.gallery .g-wide:nth-of-type(5){grid-column:auto;grid-row:auto}
@@ -547,7 +567,7 @@ dialog[open]{animation:pop .25s}
   .chip.c1{left:0;top:auto;bottom:2%}.chip.c2{right:0;top:2%}.chip.c3{display:none}
   .hero-grid{padding-top:22px;gap:16px}
   .hero-banner{border-radius:12px;margin-top:12px}
-  .brand .mark{width:52px;height:34px}.brand b{font-size:17px}.brand small{font-size:10px}
+  .brand .mark{width:auto;height:36px}.brand b{font-size:17px}.brand small{font-size:10px}
   .search{min-width:0;width:100%}
   .done .acts{grid-template-columns:1fr}
   .cmp{overflow-x:auto}.cmp table{min-width:560px}
@@ -583,6 +603,9 @@ dialog[open]{animation:pop .25s}
   .faq{display:block}.faq > div:first-child{margin-bottom:12px}
   #hoi-dap{break-before:page}
   .fbcta{break-inside:avoid}
+  #kenh{break-inside:avoid}
+  .chan{grid-template-columns:1fr 1fr;gap:10px}
+  .ch{padding:12px 14px;gap:12px}.ch .go{display:none}.ch b{font-size:11pt}.ch small{font-size:8.5pt}
   .gallery{grid-template-columns:repeat(4,1fr);grid-template-rows:150px 150px 170px;gap:10px;break-inside:avoid}
   .g-big{grid-column:span 2;grid-row:span 2}.g-wide{grid-column:span 2}
   .jp-photo{box-shadow:none}
@@ -611,15 +634,8 @@ dialog[open]{animation:pop .25s}
 
 <!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="logo-na" viewBox="0 0 112 72">
-    <path d="M30 66C6 64 2 46 16 30C30 14 62 6 92 10" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M24 62C50 70 84 62 108 44" fill="none" stroke="#F4B740" stroke-width="4" stroke-linecap="round"/>
-    <g font-family="BVP,Arial,sans-serif" font-weight="700" font-size="48" transform="skewX(-14)">
-      <text x="34" y="58" fill="currentColor">N</text>
-      <text x="64" y="58" fill="#F4B740">A</text>
-    </g>
-    <path d="M90 4l16 6-16 6 3-6z" fill="currentColor"/>
-  </symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
   <!-- Cờ các nước (khung 3:2, cắt vừa khung) -->
   <symbol id="f-de" viewBox="0 0 5 3" preserveAspectRatio="xMidYMid slice"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></symbol>
   <symbol id="f-jp" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#fff"/><circle cx="1.5" cy="1" r=".6" fill="#BC002D"/></symbol>
@@ -671,7 +687,7 @@ dialog[open]{animation:pop .25s}
 <!-- ================= HEADER ================= -->
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="brand" href="#trang-chu" aria-label="Ngọc Anh Du học và Lao động Quốc tế – về đầu trang"><svg class="mark" aria-hidden="true"><use href="#logo-na"/></svg><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></a>
+    <a class="brand" href="#trang-chu" aria-label="Ngọc Anh Du học và Lao động Quốc tế – về đầu trang"><img class="mark" src="images/logo-ngoc-anh.png" alt="" width="480" height="293"><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></a>
     <ul class="menu" id="menu">
       <li><a href="#don-tuyen">Đơn đang tuyển</a></li>
       <li><a href="#tim-chuong-trinh">Tìm chương trình</a></li>
@@ -819,6 +835,27 @@ dialog[open]{animation:pop .25s}
   </div>
 </section>
 
+<!-- ================= CHANNELS ================= -->
+<section class="sec sec-pale" id="kenh">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kicker">Kênh của Ngọc Anh</div>
+        <h2 class="title">Xem video theo từng thị trường</h2>
+        <p class="sub">Mỗi thị trường có một kênh TikTok riêng. Đơn tuyển mới nhất được đăng trên Fanpage.</p>
+      </div>
+    </div>
+    <div class="chan">
+      <a class="ch rv" href="https://www.tiktok.com/@ngoctktjp" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-tt"/></svg><svg class="flag" aria-hidden="true"><use href="#f-jp"/></svg></span><span class="tx"><small>TikTok · Thị trường Nhật Bản</small><b>@ngoctktjp</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="ch rv" href="https://www.tiktok.com/@hongchuyenbenhan" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-tt"/></svg><svg class="flag" aria-hidden="true"><use href="#f-kr"/></svg></span><span class="tx"><small>TikTok · Thị trường Hàn Quốc</small><b>@hongchuyenbenhan</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="ch rv" href="https://www.tiktok.com/@ngocanhdidai" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-tt"/></svg><svg class="flag" aria-hidden="true"><use href="#f-tw"/></svg></span><span class="tx"><small>TikTok · Thị trường Đài Loan</small><b>@ngocanhdidai</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="ch rv" href="https://www.tiktok.com/@ngoc.anh.duhoc.laodong" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-tt"/></svg><svg class="flag" aria-hidden="true"><use href="#f-de"/></svg></span><span class="tx"><small>TikTok · Thị trường Đức</small><b>@ngoc.anh.duhoc.laodong</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="ch fb rv" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-fb"/></svg></span><span class="tx"><small>Fanpage · Đơn tuyển mới</small><b>Ngọc Anh Du học và Lao Động</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+      <a class="ch fb rv" href="https://www.facebook.com/profile.php?id=61593128060500" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-user"/></svg></span><span class="tx"><small>Facebook · Trang cá nhân</small><b>Kết bạn, nhắn tin trực tiếp</b></span><svg class="ico go"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FINDER ================= -->
 <section class="sec" id="tim-chuong-trinh">
   <div class="wrap" id="sec-finder">
@@ -834,7 +871,7 @@ dialog[open]{animation:pop .25s}
           <li><span>4</span>Ngoại ngữ</li>
           <li><span>5</span>Tay nghề</li>
         </ol>
-        <svg class="ship-bg" aria-hidden="true"><use href="#logo-na"/></svg>
+        <img class="ship-bg" src="images/logo-ngoc-anh.png" alt="" aria-hidden="true" width="480" height="293">
       </aside>
       <div class="finder-main">
         <div class="qbar"><i id="qBar"></i></div>
@@ -898,7 +935,10 @@ dialog[open]{animation:pop .25s}
       <div class="kicker">Đức · Diện 18B</div>
       <h2>Có bằng đại học, làm việc theo diện 18B</h2>
       <p>18B là giấy phép cư trú để làm việc dành cho người tốt nghiệp đại học. Bạn sang Đức với tư cách lao động có trình độ và đã có việc làm trước khi bay.</p>
-      <a class="btn btn-primary" href="#tim-chuong-trinh" data-preset="de"><svg class="ico"><use href="#i-cap"/></svg> Kiểm tra bằng của tôi</a>
+      <div class="de-acts">
+        <a class="btn btn-primary" href="#tim-chuong-trinh" data-preset="de"><svg class="ico"><use href="#i-cap"/></svg> Kiểm tra bằng của tôi</a>
+        <a class="btn btn-tt no-print" href="https://www.tiktok.com/@ngoc.anh.duhoc.laodong" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-tt"/></svg> TikTok thị trường Đức</a>
+      </div>
     </div>
     <div class="list-card rv">
       <h3><span class="ic"><svg class="ico"><use href="#i-spark"/></svg></span>Quyền lợi</h3>
@@ -984,6 +1024,7 @@ dialog[open]{animation:pop .25s}
 
     <div class="jp-foot">
       <a class="btn btn-white" href="#tim-chuong-trinh" data-preset="jp">Xem tôi hợp Ikusei hay Tokutei <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-glass" href="https://www.tiktok.com/@ngoctktjp" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-tt"/></svg> TikTok thị trường Nhật Bản</a>
     </div>
   </div>
 </section>
@@ -1008,7 +1049,7 @@ dialog[open]{animation:pop .25s}
         <h3>Xuất khẩu lao động</h3>
         <div class="stat"><b>30.900</b><span>Đài tệ/tháng · lương tối thiểu từ 1/1/2027</span></div>
         <p>Lao động làm trong gia đình hưởng mức lương riêng theo hợp đồng.</p>
-        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Đài Loan qua Zalo</a></div>
+        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Đài Loan qua Zalo</a> <a class="btn btn-tt btn-sm" href="https://www.tiktok.com/@ngocanhdidai" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-tt"/></svg> TikTok Đài Loan</a></div>
       </div>
       <div class="pcard">
         <h3>Du học</h3>
@@ -1027,7 +1068,7 @@ dialog[open]{animation:pop .25s}
         <h3>Lao động kỹ thuật, visa E-7</h3>
         <p>Phù hợp với người có tay nghề hoặc kinh nghiệm. Điều kiện theo từng nghề và nhà tuyển dụng.</p>
         <div class="infobox"><svg class="ico"><use href="#i-info"/></svg><span>Chương trình EPS (visa E-9) do Trung tâm Lao động ngoài nước, Bộ Nội vụ, tuyển chọn. <b>Ngọc Anh không thu tiền để đưa người lao động đi theo diện này.</b></span></div>
-        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Hàn Quốc qua Zalo</a></div>
+        <div class="cta no-print"><a class="btn btn-outline btn-sm" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg> Hỏi đơn Hàn Quốc qua Zalo</a> <a class="btn btn-tt btn-sm" href="https://www.tiktok.com/@hongchuyenbenhan" target="_blank" rel="noopener"><svg class="ico fill"><use href="#i-tt"/></svg> TikTok Hàn Quốc</a></div>
       </div>
       <div class="pcard">
         <h3>Du học</h3>
@@ -1112,7 +1153,8 @@ dialog[open]{animation:pop .25s}
       <div class="cways">
         <a class="cway" href="tel:0984340682"><span class="ci"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Điện thoại công ty</small><b>0984 340 682</b></span></a>
         <a class="cway" href="https://zalo.me/0369848562" target="_blank" rel="noopener"><span class="ci"><svg class="ico"><use href="#i-chat"/></svg></span><span><small>Zalo hỏi đơn tuyển</small><b>0369 848 562</b></span></a>
-        <a class="cway" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-fb"/></svg></span><span><small>Facebook</small><b class="sm">Ngọc Anh Du học và Lao Động</b></span></a>
+        <a class="cway" data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener"><span class="ci"><svg class="ico fill"><use href="#i-fb"/></svg></span><span><small>Fanpage Facebook</small><b class="sm">Ngọc Anh Du học và Lao Động</b></span></a>
+        <a class="cway no-print" href="#kenh"><span class="ci"><svg class="ico fill"><use href="#i-tt"/></svg></span><span><small>4 kênh TikTok và trang cá nhân</small><b class="sm">Xem tất cả kênh</b></span></a>
       </div>
     </div>
 
@@ -1156,18 +1198,20 @@ dialog[open]{animation:pop .25s}
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div class="brand"><svg class="mark" aria-hidden="true"><use href="#logo-na"/></svg><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></div>
+      <div class="brand"><img class="mark" src="images/logo-ngoc-anh.png" alt="" width="480" height="293"><span class="bt"><b>NGỌC ANH</b><small>Du học &amp; Lao động Quốc tế</small></span></div>
       <div>
         <h4>Ngọc Anh Du học và Lao động Quốc tế</h4>
         <p>Số 02, LK29, Khu Cổng Đồng, phường Dương Nội, Hà Nội</p>
         <p>Điện thoại <a href="tel:0984340682">0984 340 682</a>, email <a href="mailto:phuckhanhhr.2016@gmail.com">phuckhanhhr.2016@gmail.com</a></p>
-        <p>Facebook <a data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Ngọc Anh Du học và Lao Động</a></p>
+        <p>Fanpage <a data-fb href="https://www.facebook.com/profile.php?id=61596244001085" target="_blank" rel="noopener">Ngọc Anh Du học và Lao Động</a> · <a href="https://www.facebook.com/profile.php?id=61593128060500" target="_blank" rel="noopener">Trang cá nhân</a></p>
+        <p>TikTok: Nhật <a href="https://www.tiktok.com/@ngoctktjp" target="_blank" rel="noopener">@ngoctktjp</a> · Hàn <a href="https://www.tiktok.com/@hongchuyenbenhan" target="_blank" rel="noopener">@hongchuyenbenhan</a> · Đài <a href="https://www.tiktok.com/@ngocanhdidai" target="_blank" rel="noopener">@ngocanhdidai</a> · Đức <a href="https://www.tiktok.com/@ngoc.anh.duhoc.laodong" target="_blank" rel="noopener">@ngoc.anh.duhoc.laodong</a></p>
         <p style="margin-top:12px">Giấy phép đưa người lao động đi làm việc ở nước ngoài: <span class="ph">[SỐ GIẤY PHÉP, NGÀY CẤP]</span>. Mã số thuế: <span class="ph">[MÃ SỐ THUẾ]</span></p>
       </div>
       <ul class="foot-links no-print">
         <li><a href="#don-tuyen">Đơn đang tuyển</a></li>
         <li><a href="#tim-chuong-trinh">Tìm chương trình</a></li>
         <li><a href="#hinh-anh">Hình ảnh hoạt động</a></li>
+        <li><a href="#kenh">Kênh TikTok và Facebook</a></li>
         <li><a href="#duc">Đức</a></li>
         <li><a href="#nhat-ban">Nhật Bản</a></li>
         <li><a href="#thi-truong">Đài Loan, Hàn Quốc, Canada</a></li>
